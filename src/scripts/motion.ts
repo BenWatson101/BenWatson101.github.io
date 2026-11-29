@@ -69,8 +69,7 @@ export function initMotion(query: string) {
       document.querySelector('.cognate-story')?.setAttribute('data-scroll-story', '');
       notes.forEach((note, index) => {
         const select = () => {
-          selectDiagramPhase(cognate, index);
-          notes.forEach((item, i) => item.toggleAttribute('data-current', i === index));
+          if (!('manualPhase' in cognate.dataset)) selectDiagramPhase(cognate, index);
         };
         ScrollTrigger.create({ trigger: note, start: 'top 70%', end: 'bottom 70%', onEnter: select, onEnterBack: select });
       });
@@ -91,7 +90,6 @@ export function initMotion(query: string) {
     return () => {
       resetHero?.();
       document.querySelector('.cognate-story')?.removeAttribute('data-scroll-story');
-      document.querySelectorAll('[data-cognate-note]').forEach(note => note.removeAttribute('data-current'));
     };
   });
 }

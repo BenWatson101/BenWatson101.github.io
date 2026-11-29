@@ -3,30 +3,35 @@ const juomSource = juomRepository + '/blob/d5d60d85f9a8193bd24857c527be421ffb265
 
 export const cognate = {
   name: 'Cognate',
-  status: 'Provisional design',
-  question: 'How do you keep architectural intent intact when AI helps write the code?',
-  description: 'Cognate explores a workflow where planning, implementation, and review have separate responsibilities. A human sets the constraints and decides whether the resulting change fits them.',
-  implementation: 'This is a proposed workflow. Implementation status is unconfirmed.',
-  stages: [
+  status: 'Agent orchestration experiment',
+  question: 'How much of my engineering judgment did I want to hand over to AI?',
+  origin: 'Cognate began as an experiment in orchestrating agents and getting language models to reason about the downstream effects of software architecture, design patterns, abstractions, and API choices.',
+  reflection: 'I started by trying to automate my own engineering judgment. When I delegated too much, I felt disconnected from the code. I understood less about how it worked and felt less ownership of what I had built.',
+  implementation: 'Conceptual architecture. Implementation status has yet to be fully confirmed.',
+  modes: [
     {
-      name: 'Plan', actor: 'Human', title: 'Write down the intent',
-      detail: 'Record the boundaries the change must respect, the trade-offs behind them, and the criteria for review.',
-      readout: 'Handoff · architectural brief',
-      note: 'A useful brief names what may change, which interfaces must stay stable, and what evidence would justify revisiting the plan.'
+      name: 'Architecture Partner',
+      readout: 'Architecture · Shared decisions',
+      detail: 'I work through architecture decisions with AI. AI coordinates the implementation agents.',
+      noteTitle: 'Stay close to the design',
+      note: 'I want to stay involved when I care about a component’s design or want to understand the trade-offs behind it.',
+      roles: ['Co-designer', 'Developer + AI', 'AI-coordinated'],
+      connections: ['Co-design', 'Coordinates'],
+      scope: 'Shared architectural judgment'
     },
     {
-      name: 'Implement', actor: 'AI assistant', title: 'Work inside the brief',
-      detail: 'Use the brief to scope a proposed change. Bring questions that would alter a design decision back to the human planner.',
-      readout: 'Handoff · proposed change',
-      note: 'A local code change can still cross a system boundary. The workflow should make that decision visible before the change is accepted.'
-    },
-    {
-      name: 'Review', actor: 'Human', title: 'Check the change against the plan',
-      detail: 'Decide whether the proposal preserves the architectural constraints. Send it back for revision or update the brief when the plan needs to change.',
-      readout: 'Feedback · accept or revise',
-      note: 'A reviewer needs a way to distinguish a defect in the proposed change from a constraint in the brief that needs revision.'
+      name: 'Vibe Coder',
+      readout: 'Architecture and implementation · Greater delegation',
+      detail: 'I give AI more latitude over how a component is designed and implemented.',
+      noteTitle: 'Delegate more of the work',
+      note: 'I’m more comfortable delegating when I have less interest in working through a component’s implementation myself.',
+      roles: ['Delegates', 'AI-led decisions', 'AI-led work'],
+      connections: ['Delegate', 'Directs'],
+      scope: 'More judgment delegated to AI'
     }
-  ]
+  ],
+  choiceTitle: 'Choose per component',
+  choice: 'I choose between the two based on what I’m interested in, what I want to learn, and how much the component’s architecture matters to the rest of the system.'
 };
 
 export const juom = {

@@ -10,8 +10,11 @@ export function selectDiagramPhase(diagram: HTMLElement, index: number, announce
     copy.hidden = copy !== selected;
   }
 
-  const live = diagram.querySelector('[data-diagram-live]');
-  if (announce && live) live.textContent = selected.querySelector('p:nth-child(2)')?.textContent ?? '';
+  if (announce) {
+    diagram.dataset.manualPhase = '';
+    const live = diagram.querySelector('[data-diagram-live]');
+    if (live) live.textContent = selected.querySelector('p:nth-child(2)')?.textContent ?? '';
+  }
 }
 
 export function initDiagramStages() {
