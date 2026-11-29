@@ -1,0 +1,44 @@
+---
+import { juomStages } from '../content/portfolio';
+interface Props { id: 'cognate' | 'juom' }
+const { id } = Astro.props;
+---
+{id === 'cognate' ? (
+  <figure class="project-diagram project-diagram--study">
+    <svg viewBox="0 0 540 298" aria-hidden="true" class="cognate-drawing">
+      <defs>
+        <pattern id="study-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#33362e"/></pattern>
+      </defs>
+      <rect x="18" y="18" width="504" height="262" fill="url(#study-grid)"/>
+      <path d="M70 149h400M270 28v242" stroke="#596049" fill="none" stroke-dasharray="4 6"/>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <ellipse cx={270 + (i - 4) * 17} cy="149" rx="84" ry={72 - Math.abs(i - 4) * 4} transform={'rotate(' + ((i - 4) * 16) + ' ' + (270 + (i - 4) * 17) + ' 149)'} fill="none" stroke={i === 4 ? '#e3ed9b' : '#858b73'} stroke-opacity={i === 4 ? 1 : .68} data-study-ellipse/>
+      ))}
+      <path d="M108 72h58l42 27m127 98 41 31h76" class="study-leaders" fill="none"/>
+      <circle cx="208" cy="99" r="3" fill="#e3ed9b"/><circle cx="335" cy="197" r="3" fill="#e3ed9b"/>
+    </svg>
+    <figcaption>Abstract illustration</figcaption>
+  </figure>
+) : (
+  <figure class="project-diagram project-diagram--flow" data-flow>
+    <div class="flow-map" aria-hidden="true">
+      <svg viewBox="0 0 480 180" preserveAspectRatio="none">
+        <path d="M240 6v42m-145 34h290M95 82v58m290-58v58" class="flow-base"/>
+        <path d="M240 6v42" class="flow-path" data-route="0"/>
+        <path d="M240 82H95v58" class="flow-path" data-route="1"/>
+        <path d="M240 82h145v58" class="flow-path" data-route="2"/>
+      </svg>
+      <div class="flow-node flow-node--browser">Browser</div>
+      <div class="flow-node flow-node--server">Java server</div>
+      <div class="flow-node flow-node--render">Rendered page</div>
+      <div class="flow-node flow-node--shared">Shared object</div>
+    </div>
+    <div class="flow-controls" role="group" aria-label="JUOM flow stages">
+      {juomStages.map((stage, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="juom-stage-description" data-stage={i}>{stage.name}</button>)}
+    </div>
+    <div class="flow-detail" id="juom-stage-description" aria-live="polite">
+      {juomStages.map((stage, i) => <p data-stage-copy={i}>{stage.detail}</p>)}
+    </div>
+    <figcaption>Simplified framework flow</figcaption>
+  </figure>
+)}

@@ -1,0 +1,139 @@
+---
+import Assembly from '../components/Assembly.astro';
+import CamStudy from '../components/CamStudy.astro';
+import DampingStudy from '../components/DampingStudy.astro';
+import ProjectDiagram from '../components/ProjectDiagram.astro';
+import { concept, dampingStudy, experience, profile, projects } from '../content/portfolio';
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/site.css';
+
+const navigation = [
+  { label: 'Work', id: 'work' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Concepts', id: 'concepts' },
+  { label: 'Contact', id: 'contact' }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={profile.description}/>
+    <meta name="theme-color" content="#141614"/>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml"/>
+    <link rel="canonical" href={Astro.site?.href}/>
+    <title>Ben Watson — Engineering Portfolio</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <a class="wordmark" href="#top" aria-label="BW/ — Ben Watson, back to top"><span aria-hidden="true">BW<span class="wordmark-slash">/</span></span></a>
+        <span class="masthead-title">Engineering portfolio</span>
+        <nav aria-label="Primary">
+          {navigation.map(({ label, id }) => <a href={'#' + id}>{label}</a>)}
+        </nav>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-main">
+          <div class="hero-copy">
+            <p class="eyebrow hero-kicker"><span class="indicator"></span> Software / Manufacturing / Automation</p>
+            <h1 id="hero-title"><span data-hero-line>Ben</span><span data-hero-line>Watson<span class="hero-period">.</span></span></h1>
+            <p class="hero-deck">Making systems<br class="desktop-break"/> easier to understand.</p>
+            <a class="arrow-link hero-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure class="hero-figure">
+            <div class="figure-meta"><span>Fig. 01</span><span>Exploded view</span></div>
+            <Assembly />
+            <figcaption><span>Illustrative gear assembly</span><span>Isometric study</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="approach shell section-frame" aria-labelledby="approach-title">
+        <p class="eyebrow section-label"><span>01</span> Approach</p>
+        <div>
+          <h2 id="approach-title" data-reveal>Make the behavior visible.</h2>
+          <p>{profile.introduction} {profile.philosophy}</p>
+        </div>
+      </section>
+
+      <section id="work" class="shell work section-frame" aria-labelledby="work-title">
+        <p class="eyebrow section-label"><span>02</span> Personal projects</p>
+        <h2 id="work-title" class="section-title" data-reveal>Selected work<span>.</span></h2>
+        <div class="work-list">
+          {projects.map((project, index) => (
+            <article id={project.id} class="project" aria-labelledby={project.id + '-title'}>
+              <div class="project-copy">
+                <p class="eyebrow project-meta"><span>{String(index + 1).padStart(2, '0')}</span>{project.category}</p>
+                <h3 id={project.id + '-title'} data-reveal>{project.name}</h3>
+                <p>{project.description}</p>
+                <a class="arrow-link" href={project.link}>{project.linkLabel} <span aria-hidden="true">↗</span></a>
+              </div>
+              <ProjectDiagram id={project.id} />
+            </article>
+          ))}
+        </div>
+        <a href="/projects.html" class="arrow-link archive-link">Browse the project archive <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section id="experience" class="experience" aria-labelledby="experience-title">
+        <div class="shell experience-inner">
+          <div>
+            <p class="eyebrow section-label"><span>03</span> Industry</p>
+            <h2 id="experience-title" class="section-title" data-reveal>Experience<span>.</span></h2>
+          </div>
+          <ul class="experience-list">
+            {experience.map(({ organization, field }) => <li><h3>{organization}</h3><p>{field}</p></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="concepts" class="concepts shell section-frame" aria-labelledby="concepts-title">
+        <p class="eyebrow section-label"><span>04</span> Conceptual designs</p>
+        <h2 id="concepts-title" class="section-title" data-reveal>Design studies<span>.</span></h2>
+        <article class="concept" aria-labelledby="cam-title">
+          <div class="concept-copy">
+            <p class="eyebrow project-meta"><span>01</span> Illustrative concept</p>
+            <h3 id="cam-title">{concept.title}</h3>
+            <p>{concept.description}</p>
+          </div>
+          <CamStudy />
+        </article>
+        <article class="concept" aria-labelledby="damping-title">
+          <div class="concept-copy">
+            <p class="eyebrow project-meta"><span>02</span> Illustrative concept</p>
+            <h3 id="damping-title">{dampingStudy.title}</h3>
+            <p>{dampingStudy.description}</p>
+          </div>
+          <DampingStudy />
+        </article>
+      </section>
+    </main>
+    <footer id="contact" class="footer" aria-labelledby="contact-title">
+      <div class="shell">
+        <p class="eyebrow section-label"><span>05</span> Contact</p>
+        <h2 id="contact-title" class="section-title" data-reveal>Get in touch<span>.</span></h2>
+        <a class="footer-email" href={'mailto:' + profile.email}>{profile.email} <span aria-hidden="true">↗</span></a>
+        <div class="footer-bottom">
+          <span>{profile.name}</span>
+          <div>
+            <a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+            <a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import { initDiagrams } from '../scripts/diagrams';
+      initDiagrams();
+      import('../scripts/motion').then(({ initMotion }) => initMotion());
+    </script>
+  </body>
+</html>
