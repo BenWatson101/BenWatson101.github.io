@@ -1,0 +1,40 @@
+---
+import { stateStudy } from '../content/states';
+const nodes = [
+  { state: 'idle', x: 32, y: 63 },
+  { state: 'pending', x: 214, y: 63 },
+  { state: 'saved', x: 401, y: 15 },
+  { state: 'failed', x: 401, y: 113 }
+] as const;
+---
+<article class="concept state-study" aria-labelledby="state-title">
+  <div class="concept-copy">
+    <p class="eyebrow project-meta">Software model</p>
+    <h3 id="state-title">{stateStudy.title}</h3>
+    <p>{stateStudy.description}</p>
+  </div>
+  <figure class="notebook-sheet state-sheet" data-state-study data-state="idle">
+    <svg viewBox="0 0 570 210" role="img" aria-labelledby="state-map-title state-map-desc" class="architecture-map state-map">
+      <title id="state-map-title">Finite-state diagram for a save request</title>
+      <desc id="state-map-desc">A save moves from idle to pending. The request can resolve to saved or fail. Retrying moves failed back to pending.</desc>
+      <defs><marker id="state-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse"><path d="m1 1 6 3-6 3" class="map-arrow"/></marker></defs>
+      <path d="M162 86h51" class="state-path" data-state-edge="save" marker-end="url(#state-arrow)"/>
+      <path d="M344 86h27V38h29" class="state-path" data-state-edge="resolve" marker-end="url(#state-arrow)"/>
+      <path d="M344 86h27v50h29" class="state-path" data-state-edge="reject" marker-end="url(#state-arrow)"/>
+      <path d="M401 146h-34v39H279v-76" class="state-path" data-state-edge="retry" marker-end="url(#state-arrow)"/>
+      <text class="map-note" x="325" y="202" text-anchor="middle">Retry</text>
+      {nodes.map(({ state, x, y }) => (
+        <g class="map-node" data-state-node={state} transform={'translate(' + x + ' ' + y + ')'}>
+          <rect width="130" height="46"/><text x="12" y="28" class="map-name">{stateStudy.states[state].label}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="state-controls" role="group" aria-label="Save request events">
+      {Object.entries(stateStudy.actions).map(([action, label]) => <button type="button" data-state-action={action} aria-disabled={action === 'save' ? 'false' : 'true'}>{label}</button>)}
+    </div>
+    <div class="state-status" role="status">
+      {Object.entries(stateStudy.states).map(([state, { label, detail }]) => <p data-state-copy={state} hidden={state !== 'idle'}><strong>{label}</strong> {detail}</p>)}
+    </div>
+    <figcaption>{stateStudy.caption}</figcaption>
+  </figure>
+</article>

@@ -23,6 +23,7 @@ const discs = [
   { depth: 91, radius: 101, thickness: 28, teeth: 24, rings: [88, 76, 68, 50, 35], holes: 8, pitch: 61 },
   { depth: 184, radius: 80, thickness: 17, teeth: 0, rings: [71, 64, 46, 27, 21], holes: 6, pitch: 55 }
 ];
+const seatedDepths = [-58, -24, -2, 26, 43];
 const callouts = [
   { anchor: circlePoint(-105, 117, 279), points: '274,111 205,74 127,74', label: 'GEAR PROFILE', x: 127, y: 64 },
   { anchor: circlePoint(184, 80, 257), points: '557,225 594,180 660,180', label: 'END PLATE', x: 593, y: 168 },
@@ -30,8 +31,8 @@ const callouts = [
 ];
 ---
 <svg viewBox="0 0 720 560" class="assembly-svg" role="img" aria-labelledby="assembly-title assembly-desc">
-  <title id="assembly-title">Exploded gear assembly</title>
-  <desc id="assembly-desc">An illustrative isometric line drawing shows five circular components aligned on a shared axis.</desc>
+  <title id="assembly-title">Isometric gear assembly study</title>
+  <desc id="assembly-desc">Five circular components share an axis. The exploded view shows their order, and the assembled view brings the five faces together along that axis.</desc>
   <defs>
     <pattern id="drawing-grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0v32" fill="none" stroke="#292c26" stroke-width="1"/>
@@ -43,7 +44,7 @@ const callouts = [
   <g data-assembly>
     <path d={'M' + xy(project(-310,0,0)) + 'L' + xy(project(310,0,0))} class="drawing-axis"/>
     {discs.map(({ depth, radius, thickness, teeth, rings, holes, pitch }, index) => (
-      <g class:list={['drawing-disc', { 'drawing-disc--accent': index === 1 }]} data-disc={index}>
+      <g class:list={['drawing-disc', { 'drawing-disc--accent': index === 1 }]} data-disc={index} data-travel={seatedDepths[index] - depth}>
         {teeth > 0 ? <polygon points={outline(depth - thickness, radius, teeth)} class="drawing-rear"/> : <circle r={radius} transform={facePlane(depth - thickness)} class="drawing-rear" vector-effect="non-scaling-stroke"/>}
         {Array.from({length: teeth ? teeth * 2 : 24}, (_, i) => {
           const angle = i * 360 / (teeth ? teeth * 2 : 24);
@@ -62,10 +63,26 @@ const callouts = [
       </g>
     ))}
   </g>
-  <g class="drawing-notes">
+  <g class="drawing-notes drawing-notes--exploded" data-assembly-note="exploded">
     {callouts.map(({ anchor, points, label, x, y }) => (
       <g><polyline points={xy(anchor) + ' ' + points} /><circle cx={anchor[0]} cy={anchor[1]} r="2.5"/><text x={x} y={y}>{label}</text></g>
     ))}
+  </g>
+  <g class="drawing-notes drawing-notes--secondary" data-assembly-note="alignment">
+    <path d="M104 214h50l48 30m318 101 45 41h63" pathLength="1"/>
+    <text x="104" y="203">COMMON AXIS</text>
+    <text x="558" y="403">GUIDE LINE</text>
+    <circle cx="202" cy="244" r="2.5"/><circle cx="520" cy="345" r="2.5"/>
+  </g>
+  <g class="drawing-notes drawing-notes--secondary" data-assembly-note="seated">
+    <path d={'M' + xy(circlePoint(seatedDepths[4],80,275)) + 'L479 214H600'} />
+    <path d={'M' + xy(circlePoint(seatedDepths[1],117,109)) + 'L272 410H141'} />
+    <text x="487" y="203">END PLATE SEATED</text>
+    <text x="142" y="429">GEAR STACK</text>
+    <circle cx={circlePoint(seatedDepths[4],80,275)[0]} cy={circlePoint(seatedDepths[4],80,275)[1]} r="2.5"/>
+    <circle cx={circlePoint(seatedDepths[1],117,109)[0]} cy={circlePoint(seatedDepths[1],117,109)[1]} r="2.5"/>
+  </g>
+  <g class="drawing-notes drawing-coordinate">
     <path d="M62 487h49m-49 0v-42m0 42 26 19m-26-61-3 6m3-6 3 6m46 36-6-3m6 3-6 3" />
     <text x="115" y="491">X</text><text x="58" y="437">Y</text><text x="93" y="517">Z</text>
   </g>

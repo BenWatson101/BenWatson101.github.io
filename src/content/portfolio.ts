@@ -1,35 +1,20 @@
 export const profile = {
   name: 'Ben Watson',
-  description: 'Personal engineering portfolio of Ben Watson, featuring software projects, industry experience and interactive design studies.',
-  introduction: 'I’m Ben Watson. My work and interests span software, manufacturing and automation.',
-  philosophy: 'I like to make the behavior of a system visible. A sketch, a prototype, or a trace can expose assumptions early and make it easier to decide what to change.',
+  description: 'Engineering notebook of Ben Watson, a Systems Design Engineering student at the University of Waterloo.',
+  introduction: 'I’m a Systems Design Engineering student at the University of Waterloo. I’m drawn to object-oriented programming, abstraction, and the choices that make a framework easy for another developer to extend.',
+  philosophy: 'When I design a system, I look for the boundaries that let one part change without forcing a rewrite somewhere else.',
   email: 'bbwats29@gmail.com',
   github: 'https://github.com/BenWatson101',
   linkedin: 'https://www.linkedin.com/in/benjaminwatson101/'
 };
 
-export const projects = [
-  {
-    id: 'cognate', name: 'Cognate', category: 'Personal project',
-    description: 'For more about Cognate and its development, get in touch.',
-    link: 'mailto:' + profile.email + '?subject=Cognate', linkLabel: 'Ask me about Cognate'
-  },
-  {
-    id: 'juom', name: 'JUOM', category: 'Web framework · In development',
-    description: 'A full-stack framework that connects Java on the server and JavaScript in the browser. JUOM supports server-rendered pages and objects that can be shared across both environments.',
-    link: 'https://github.com/BenWatson101/Juom', linkLabel: 'Explore the source'
-  }
-] as const;
-
-export const experience = [
+export const experience: readonly {
+  organization: string;
+  field: string;
+  description?: string;
+}[] = [
   { organization: 'Toyota', field: 'Automotive manufacturing' },
   { organization: 'Eclipse Automation', field: 'Industrial automation' }
-];
-
-export const juomStages = [
-  { name: 'Request', detail: 'A browser request is routed to the server object associated with the page.' },
-  { name: 'Render', detail: 'The server can render the page before sending it to the browser.' },
-  { name: 'Share', detail: 'Universal objects let the frontend and backend share functionality.' }
 ];
 
 export const concept = {

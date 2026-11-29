@@ -1,0 +1,59 @@
+---
+import DiagramInspector from './DiagramInspector.astro';
+import { cognate } from '../content/projects';
+
+const nodeX = [33, 230, 427];
+---
+<article id="cognate" class="cognate" aria-labelledby="cognate-title">
+  <div class="cognate-intro">
+    <div>
+      <p class="eyebrow project-meta"><span>01</span> {cognate.status}</p>
+      <h3 id="cognate-title">{cognate.name}<span>.</span></h3>
+    </div>
+    <div class="cognate-premise">
+      <p class="cognate-question">{cognate.question}</p>
+      <p class="project-description">{cognate.description}</p>
+    </div>
+  </div>
+
+  <div class="cognate-story">
+    <figure class="notebook-sheet cognate-sheet" data-inspector="cognate" data-phase="0">
+      <div class="notebook-sheet-head"><span>Fig. 02</span><span>Responsibility map</span></div>
+      <svg viewBox="0 0 600 308" class="architecture-map" role="img" aria-labelledby="cognate-map-title cognate-map-desc">
+        <title id="cognate-map-title">Proposed Cognate workflow</title>
+        <desc id="cognate-map-desc">A human plan leads to an AI-assisted implementation proposal, then to human review. Review can return feedback to planning.</desc>
+        <defs>
+          <pattern id="cognate-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" class="map-grid-line"/></pattern>
+          <marker id="cognate-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse"><path d="m1 1 6 3-6 3" class="map-arrow"/></marker>
+        </defs>
+        <rect x="13" y="10" width="574" height="284" fill="url(#cognate-grid)" />
+        <path d="M13 28V10h18m538 0h18v18M13 276v18h18m538 0h18v-18" class="map-registration"/>
+        <path d="M172 116H230m139 0h58M496 160v78H102v-78" class="map-guide"/>
+        <path d="M172 116H229" pathLength="1" class="map-signal" data-map-connection="0" marker-end="url(#cognate-arrow)"/>
+        <path d="M369 116H426" pathLength="1" class="map-signal" data-map-connection="1" marker-end="url(#cognate-arrow)"/>
+        <path d="M496 160v78H102v-77" pathLength="1" class="map-signal map-signal--return" data-map-connection="2" marker-end="url(#cognate-arrow)"/>
+        {cognate.stages.map(({ name, actor }, index) => (
+          <g class="map-node" data-map-node={index} transform={'translate(' + nodeX[index] + ' 72)'}>
+            <rect width="139" height="88"/>
+            <text x="12" y="25" class="map-index">{String(index + 1).padStart(2, '0')}</text>
+            <text x="12" y="53" class="map-name">{name}</text>
+            <text x="12" y="73" class="map-role">{actor}</text>
+          </g>
+        ))}
+        <text x="299" y="225" text-anchor="middle" class="map-note">Return for revision</text>
+        <path d="M36 271h26m-13-13v26m494-13h26m-13-13v26" class="map-registration"/>
+      </svg>
+      <DiagramInspector id="cognate" label="Inspect Cognate workflow stages" stages={cognate.stages} />
+      <figcaption>{cognate.implementation}</figcaption>
+    </figure>
+    <ol class="cognate-notes">
+      {cognate.stages.map(({ name, title, note }, index) => (
+        <li data-cognate-note={index}>
+          <p class="eyebrow note-label"><span>{String(index + 1).padStart(2, '0')}</span> {name}</p>
+          <h4>{title}</h4>
+          <p>{note}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</article>
