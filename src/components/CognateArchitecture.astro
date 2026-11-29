@@ -1,0 +1,111 @@
+---
+import DiagramInspector from './DiagramInspector.astro';
+import { cognateLayers, cognateSource } from '../content/cognate-architecture';
+
+const rows = [
+  {
+    title: 'Development orchestration',
+    nodes: [
+      { label: ['OpenCode', 'roles'], x: 44 },
+      { label: ['Approved', 'handoff'], x: 228 },
+      { label: ['AI', 'implementation'], x: 412 }
+    ]
+  },
+  {
+    title: 'Contribution provenance',
+    nodes: [
+      { label: ['Commit record'], x: 44 },
+      { label: ['Git commit', 'and match'], x: 228 },
+      { label: ['Pending', 'claim'], x: 412 }
+    ]
+  },
+  {
+    title: 'Architectural knowledge retention',
+    nodes: [
+      { label: ['Hermes', 'webhook'], x: 44 },
+      { label: ['Interview', 'or audit'], x: 228 },
+      { label: ['Rationale', 'Markdown'], x: 412 }
+    ]
+  }
+];
+const edges = [
+  { layer: 0, d: 'M188 93h39' },
+  { layer: 0, d: 'M372 93h39' },
+  { layer: 1, d: 'M484 118v72' },
+  { layer: 1, d: 'M412 216h-39' },
+  { layer: 1, d: 'M228 216h-39' },
+  { layer: 2, d: 'M300 241v29H28v69h15' },
+  { layer: 2, d: 'M188 339h39' },
+  { layer: 2, d: 'M372 339h39' }
+];
+---
+<section class="cognate-architecture" aria-labelledby="cognate-architecture-title">
+  <div class="cognate-architecture-heading">
+    <h4 id="cognate-architecture-title">From decision to rationale.</h4>
+    <p class="project-description">Follow a design decision from an approved OpenCode handoff to a Git commit. A completed Hermes interview can bring its rationale back into the repository.</p>
+  </div>
+
+  <div class="cognate-story cognate-trace-story" data-diagram-story>
+    <figure class="notebook-sheet cognate-trace" data-inspector="cognate-architecture" data-phase="0">
+      <div class="notebook-sheet-head">
+        <span>Fig. 02b</span><span>Stage 1 architecture</span>
+      </div>
+      <div class="cognate-trace-mode">
+        <a href="#cognate-modes">Compare modes <span aria-hidden="true">↑</span></a>
+        <span data-trace-mode="0">Architecture Partner · Human-owned design</span>
+        <span data-trace-mode="1">Vibe Coder · AI-owned within scope</span>
+      </div>
+      <svg viewBox="0 0 600 396" role="img" aria-labelledby="cognate-trace-title cognate-trace-desc" class="architecture-map cognate-trace-map">
+        <title id="cognate-trace-title">Cognate Stage 1, from approved design to recorded rationale</title>
+        <desc id="cognate-trace-desc">OpenCode roles hand off approved work. A pending claim can match a Git commit and become a commit record. A post-commit event can reach Hermes, where an interview or audit can lead to a SHA-anchored rationale record.</desc>
+        <defs>
+          <pattern id="cognate-trace-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" class="map-grid-line"/></pattern>
+          <marker id="cognate-trace-arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="m1 1 6 3-6 3" class="map-arrow"/></marker>
+        </defs>
+        <rect x="16" y="13" width="568" height="370" fill="url(#cognate-trace-grid)"/>
+        <path d="M16 34V13h20m528 0h20v21M16 363v20h20m528 0h20v-20M16 137h568M16 260h568" class="map-registration cognate-trace-frame"/>
+        {edges.map(({ layer, d }) => (
+          <g>
+            <path d={d} class="map-guide"/>
+            <path d={d} class="cognate-trace-edge" data-trace-edge={layer} pathLength="1" marker-end="url(#cognate-trace-arrow)"/>
+          </g>
+        ))}
+        <path d="M116 241v29" class="map-guide"/>
+        <text x="311" y="255" class="map-note trace-sha">Exact SHA</text>
+
+        {rows.map(({ title, nodes }, index) => (
+          <g>
+            <text x="44" y={48 + index * 123} class="map-lane-label" data-trace-label={index}>0{index + 1} · {title}</text>
+            {nodes.map(({ label, x }) => (
+              <g class="map-node" data-trace-node={index} transform={'translate(' + x + ' ' + (68 + index * 123) + ')'}>
+                <rect width="144" height="50"/>
+                <text x="11" y={label.length === 1 ? 30 : 20} class="map-name">{label.map((line, i) => (
+                  <tspan x="11" dy={i ? 17 : 0}>{line}</tspan>
+                ))}</text>
+              </g>
+            ))}
+          </g>
+        ))}
+      </svg>
+      <DiagramInspector id="cognate-architecture" label="Inspect the three Cognate architecture layers" stages={cognateLayers} />
+      <figcaption>Source checked at <a href={cognateSource.commit}>{cognateSource.revision.slice(0, 7)} <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+
+    <ol class="cognate-notes cognate-layer-notes">
+      {cognateLayers.map(({ title, evidence }, index) => (
+        <li data-diagram-step={index}>
+          <p class="eyebrow note-label"><span>{String(index + 1).padStart(2, '0')}</span> {title}</p>
+          {evidence.map(({ status, text, sources }) => (
+            <div class="cognate-evidence">
+              <h5>{status}</h5>
+              <p>{text}</p>
+              <ul aria-label={'Source references for ' + status.toLowerCase()}>
+                {sources.map(({ name, href }) => <li><a href={href}>{name} <span aria-hidden="true">↗</span></a></li>)}
+              </ul>
+            </div>
+          ))}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

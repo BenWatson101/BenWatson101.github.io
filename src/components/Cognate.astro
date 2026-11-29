@@ -1,5 +1,7 @@
 ---
 import DiagramInspector from './DiagramInspector.astro';
+import CognateArchitecture from './CognateArchitecture.astro';
+import { cognateSource } from '../content/cognate-architecture';
 import { cognate } from '../content/projects';
 
 const nodes = [
@@ -18,12 +20,13 @@ const nodes = [
       <p class="cognate-question">{cognate.question}</p>
       <p class="project-description">{cognate.origin}</p>
       <p class="project-description">{cognate.reflection}</p>
+      <a class="arrow-link cognate-repository" href={cognateSource.repository}>View Cognate on GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 
-  <div class="cognate-story">
-    <figure class="notebook-sheet cognate-sheet" data-inspector="cognate" data-phase="0">
-      <div class="notebook-sheet-head"><span>Fig. 02</span><span>Conceptual architecture</span></div>
+  <div class="cognate-story" data-diagram-story>
+    <figure id="cognate-modes" class="notebook-sheet cognate-sheet" data-inspector="cognate" data-phase="0">
+      <div class="notebook-sheet-head"><span>Fig. 02a</span><span>Development modes</span></div>
       <svg viewBox="0 0 600 308" class="architecture-map cognate-map" role="img" aria-labelledby="cognate-map-title cognate-map-desc">
         <title id="cognate-map-title">Two development modes for Cognate</title>
         <desc id="cognate-map-desc">Architecture Partner shares design decisions between the developer and AI, with AI coordinating implementation agents. Vibe Coder delegates more design and implementation decisions to AI.</desc>
@@ -64,7 +67,7 @@ const nodes = [
     </figure>
     <ol class="cognate-notes">
       {cognate.modes.map(({ name, noteTitle, note }, index) => (
-        <li data-cognate-note={index}>
+        <li data-cognate-note={index} data-diagram-step={index}>
           <p class="eyebrow note-label"><span>{String(index + 1).padStart(2, '0')}</span> {name}</p>
           <h4>{noteTitle}</h4>
           <p>{note}</p>
@@ -76,4 +79,5 @@ const nodes = [
       </li>
     </ol>
   </div>
+  <CognateArchitecture />
 </article>

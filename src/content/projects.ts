@@ -3,26 +3,26 @@ const juomSource = juomRepository + '/blob/d5d60d85f9a8193bd24857c527be421ffb265
 
 export const cognate = {
   name: 'Cognate',
-  status: 'Agent orchestration experiment',
+  status: 'Stage 1 · Early implementation',
   question: 'How much of my engineering judgment did I want to hand over to AI?',
   origin: 'Cognate began as an experiment in orchestrating agents and getting language models to reason about the downstream effects of software architecture, design patterns, abstractions, and API choices.',
   reflection: 'I started by trying to automate my own engineering judgment. When I delegated too much, I felt disconnected from the code. I understood less about how it worked and felt less ownership of what I had built.',
-  implementation: 'Conceptual architecture. Implementation status has yet to be fully confirmed.',
+  implementation: 'Ownership and delegation as prescribed by the OpenCode role definitions.',
   modes: [
     {
       name: 'Architecture Partner',
-      readout: 'Architecture · Shared decisions',
-      detail: 'I work through architecture decisions with AI. AI coordinates the implementation agents.',
+      readout: 'Architecture · Human-owned design',
+      detail: 'I work through the architecture with AI and own the final choices. After approval, the role can delegate implementation to a worker.',
       noteTitle: 'Stay close to the design',
       note: 'I want to stay involved when I care about a component’s design or want to understand the trade-offs behind it.',
-      roles: ['Co-designer', 'Developer + AI', 'AI-coordinated'],
+      roles: ['Decision owner', 'Developer + AI', 'AI-coordinated'],
       connections: ['Co-design', 'Coordinates'],
       scope: 'Shared architectural judgment'
     },
     {
       name: 'Vibe Coder',
       readout: 'Architecture and implementation · Greater delegation',
-      detail: 'I give AI more latitude over how a component is designed and implemented.',
+      detail: 'I delegate internal architecture decisions within an explicit boundary. The role must get approval before delegating implementation.',
       noteTitle: 'Delegate more of the work',
       note: 'I’m more comfortable delegating when I have less interest in working through a component’s implementation myself.',
       roles: ['Delegates', 'AI-led decisions', 'AI-led work'],
