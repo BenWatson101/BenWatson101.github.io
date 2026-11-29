@@ -1,0 +1,28 @@
+---
+import { dampingStudy } from '../content/portfolio';
+import { responseCurve } from '../lib/response';
+---
+<figure class="cam" data-damping>
+  <div class="cam-panel">
+    <span class="cam-panel-label">Normalized step response</span>
+    <svg viewBox="0 0 510 232" role="img" aria-labelledby="response-title">
+      <title id="response-title">System output after a unit step input</title>
+      <path d="M47 50h414M47 94h414M47 137.5h414M47 181h414M47 40v141m103.5-141v141M254 40v141m103.5-141v141M461 40v141" class="diagram-guide"/>
+      <path d="M47 40v141h414" class="diagram-axis"/>
+      <path d="M47 94h414" class="diagram-marker"/>
+      <polyline points={responseCurve(.4)} class="diagram-accent" data-response-curve/>
+      <g class="diagram-label">
+        <text x="17" y="53">1.5</text><text x="17" y="97">1.0</text><text x="17" y="184">0.0</text>
+        <text x="47" y="201" text-anchor="middle">0</text><text x="150.5" y="201" text-anchor="middle">3</text>
+        <text x="254" y="201" text-anchor="middle">6</text><text x="357.5" y="201" text-anchor="middle">9</text>
+        <text x="461" y="201" text-anchor="middle">12</text><text x="254" y="222" text-anchor="middle">NORMALIZED TIME</text>
+      </g>
+    </svg>
+  </div>
+  <div class="cam-controls">
+    <label for="damping-ratio">Damping ratio</label>
+    <input id="damping-ratio" type="range" min="0.25" max="1.6" value="0.4" step="0.05" aria-describedby="damping-model"/>
+    <div class="cam-readout" aria-hidden="true"><span data-damping-value>0.40</span><span data-damping-mode>Underdamped</span></div>
+  </div>
+  <figcaption id="damping-model">{dampingStudy.model}</figcaption>
+</figure>

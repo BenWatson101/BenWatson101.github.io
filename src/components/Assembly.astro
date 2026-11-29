@@ -1,0 +1,72 @@
+---
+const radians = Math.PI / 180;
+const project = (x: number, y: number, z: number) =>
+  [355 + .846 * x - .533 * z, 293 + .267 * x - .866 * y + .422 * z];
+const circlePoint = (depth: number, radius: number, angle: number) =>
+  project(depth, radius * Math.cos(angle * radians), radius * Math.sin(angle * radians));
+const xy = (point: number[]) => point.map((value) => value.toFixed(2)).join(',');
+const outline = (depth: number, radius: number, teeth: number) => {
+  const count = teeth * 8;
+  const profile = [0, 0, 1, 1, 1, 1, 0, 0];
+  return Array.from({ length: count }, (_, i) =>
+    xy(circlePoint(depth, radius + (profile[i % 8] - 1) * 10, i * 360 / count))
+  ).join(' ');
+};
+const facePlane = (depth: number) => {
+  const [x, y] = project(depth, 0, 0);
+  return 'matrix(-.533 .422 0 -.866 ' + x + ' ' + y + ')';
+};
+const discs = [
+  { depth: -190, radius: 95, thickness: 22, teeth: 0, rings: [86, 78, 61, 30, 24], holes: 6, pitch: 70 },
+  { depth: -105, radius: 117, thickness: 34, teeth: 28, rings: [103, 98, 77, 51, 38], holes: 8, pitch: 64 },
+  { depth: -7, radius: 67, thickness: 22, teeth: 18, rings: [55, 43, 33, 24], holes: 6, pitch: 43 },
+  { depth: 91, radius: 101, thickness: 28, teeth: 24, rings: [88, 76, 68, 50, 35], holes: 8, pitch: 61 },
+  { depth: 184, radius: 80, thickness: 17, teeth: 0, rings: [71, 64, 46, 27, 21], holes: 6, pitch: 55 }
+];
+const callouts = [
+  { anchor: circlePoint(-105, 117, 279), points: '274,111 205,74 127,74', label: 'GEAR PROFILE', x: 127, y: 64 },
+  { anchor: circlePoint(184, 80, 257), points: '557,225 594,180 660,180', label: 'END PLATE', x: 593, y: 168 },
+  { anchor: circlePoint(91, 100, 114), points: '386,388 440,464 537,464', label: 'AXIAL SPACING', x: 448, y: 454 }
+];
+---
+<svg viewBox="0 0 720 560" class="assembly-svg" role="img" aria-labelledby="assembly-title assembly-desc">
+  <title id="assembly-title">Exploded gear assembly</title>
+  <desc id="assembly-desc">An illustrative isometric line drawing shows five circular components aligned on a shared axis.</desc>
+  <defs>
+    <pattern id="drawing-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" fill="none" stroke="#292c26" stroke-width="1"/>
+      <circle r="1.35" fill="#414438"/>
+    </pattern>
+  </defs>
+  <rect x="24" y="24" width="672" height="512" fill="url(#drawing-grid)"/>
+  <path d="M24 46V24h22m628 0h22v22M24 514v22h22m628 0h22v-22" fill="none" stroke="#777b65"/>
+  <g data-assembly>
+    <path d={'M' + xy(project(-310,0,0)) + 'L' + xy(project(310,0,0))} class="drawing-axis"/>
+    {discs.map(({ depth, radius, thickness, teeth, rings, holes, pitch }, index) => (
+      <g class:list={['drawing-disc', { 'drawing-disc--accent': index === 1 }]} data-disc={index}>
+        {teeth > 0 ? <polygon points={outline(depth - thickness, radius, teeth)} class="drawing-rear"/> : <circle r={radius} transform={facePlane(depth - thickness)} class="drawing-rear" vector-effect="non-scaling-stroke"/>}
+        {Array.from({length: teeth ? teeth * 2 : 24}, (_, i) => {
+          const angle = i * 360 / (teeth ? teeth * 2 : 24);
+          const edge = teeth && i % 2 === 0 ? radius - 10 : radius;
+          return <path d={'M' + xy(circlePoint(depth - thickness, edge, angle)) + 'L' + xy(circlePoint(depth, edge, angle))} class="drawing-rib"/>;
+        })}
+        {teeth > 0 && <polygon points={outline(depth, radius, teeth)} class="drawing-face"/>}
+        <g transform={facePlane(depth)}>
+          {teeth === 0 && <circle r={radius} class="drawing-face" vector-effect="non-scaling-stroke"/>}
+          {rings.map((ring) => <circle r={ring} class="drawing-ring" vector-effect="non-scaling-stroke"/>)}
+          {Array.from({length: holes}, (_, i) => {
+            const angle = i * 2 * Math.PI / holes;
+            return <circle cx={pitch * Math.sin(angle)} cy={pitch * Math.cos(angle)} r="5.2" class="drawing-hole" vector-effect="non-scaling-stroke"/>;
+          })}
+        </g>
+      </g>
+    ))}
+  </g>
+  <g class="drawing-notes">
+    {callouts.map(({ anchor, points, label, x, y }) => (
+      <g><polyline points={xy(anchor) + ' ' + points} /><circle cx={anchor[0]} cy={anchor[1]} r="2.5"/><text x={x} y={y}>{label}</text></g>
+    ))}
+    <path d="M62 487h49m-49 0v-42m0 42 26 19m-26-61-3 6m3-6 3 6m46 36-6-3m6 3-6 3" />
+    <text x="115" y="491">X</text><text x="58" y="437">Y</text><text x="93" y="517">Z</text>
+  </g>
+</svg>

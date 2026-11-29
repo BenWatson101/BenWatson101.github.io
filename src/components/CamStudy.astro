@@ -1,0 +1,59 @@
+---
+import { concept } from '../content/portfolio';
+const lift = (angle: number) => (1 - Math.cos(angle * Math.PI / 180)) / 2;
+const curve = Array.from({ length: 73 }, (_, i) => {
+  const x = 56 + i * 4;
+  const y = 179 - lift(i * 5) * 112;
+  return x + ',' + y.toFixed(2);
+}).join(' ');
+---
+<figure class="cam" data-cam>
+  <div class="cam-figures">
+    <div class="cam-panel">
+      <span class="cam-panel-label">Mechanism</span>
+      <svg viewBox="0 0 384 258" role="img" aria-labelledby="cam-mechanism-title">
+        <title id="cam-mechanism-title">Side view of an eccentric cam and a flat follower</title>
+        <path d="M34 155H350M192 45v176" class="diagram-guide"/>
+        <path d="M106 55v96m172-96v96m-180-13h16m156 0h16" class="diagram-guide"/>
+        <circle cx="192" cy="155" r="24" class="diagram-guide"/>
+        <g data-cam-disc>
+          <circle cx="216" cy="155" r="54" class="mechanism-disc"/>
+          <path d="M207 155h18m-9-9v18" class="diagram-guide"/>
+        </g>
+        <line x1="192" y1="155" x2="216" y2="155" data-cam-offset class="diagram-accent"/>
+        <circle cx="192" cy="155" r="5" class="mechanism-shaft"/>
+        <g data-follower class="diagram-accent">
+          <path d="M181 36h22v56h72v9H109v-9h72z" fill="#26291d"/>
+          <path d="M109 101h166"/>
+        </g>
+        <g class="diagram-label">
+          <text x="28" y="98">FOLLOWER</text><path d="M29 108h66"/>
+          <text x="27" y="211">INPUT SHAFT</text><path d="M118 206h33l38-42"/>
+          <text x="263" y="211">OFFSET DISC</text><path d="M256 204l-12-11"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cam-panel">
+      <span class="cam-panel-label">Lift profile</span>
+      <svg viewBox="0 0 384 258" role="img" aria-labelledby="cam-profile-title">
+        <title id="cam-profile-title">Normalized follower lift over one full shaft rotation</title>
+        <path d="M56 67h288M56 123h288M56 179h288M56 55v124m72-124v124m72-124v124m72-124v124m72-124v124" class="diagram-guide"/>
+        <path d="M56 55v124h288" class="diagram-axis"/>
+        <polyline points={curve} class="diagram-accent"/>
+        <line x1="128" x2="128" y1="123" y2="179" class="diagram-marker" data-lift-guide/>
+        <circle cx="128" cy="123" r="5" class="mechanism-shaft" data-lift-point/>
+        <g class="diagram-label">
+          <text x="27" y="70">1.0</text><text x="27" y="126">0.5</text><text x="27" y="182">0.0</text>
+          <text x="56" y="203" text-anchor="middle">0°</text><text x="200" y="203" text-anchor="middle">180°</text><text x="344" y="203" text-anchor="middle">360°</text>
+          <text x="200" y="233" text-anchor="middle">SHAFT ANGLE</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="cam-controls">
+    <label for="shaft-angle">Shaft angle</label>
+    <input id="shaft-angle" type="range" min="0" max="360" value="90" step="1" aria-describedby="cam-model"/>
+    <div class="cam-readout" aria-hidden="true"><span data-angle>090°</span><span data-lift>0.50 lift</span></div>
+  </div>
+  <figcaption id="cam-model">{concept.model}</figcaption>
+</figure>
