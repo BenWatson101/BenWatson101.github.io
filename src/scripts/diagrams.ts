@@ -1,22 +1,6 @@
 import { responseCurve } from '../lib/response';
 
 export function initDiagrams() {
-  const flow = document.querySelector<HTMLElement>('[data-flow]');
-  if (flow) {
-    const buttons = [...flow.querySelectorAll<HTMLButtonElement>('[data-stage]')];
-    const paths = [...flow.querySelectorAll<SVGPathElement>('[data-route]')];
-    const descriptions = [...flow.querySelectorAll<HTMLElement>('[data-stage-copy]')];
-    const selectStage = (active: number) => {
-      buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
-      paths.forEach((path, index) => path.classList.toggle('is-active', index === active));
-      descriptions.forEach((description, index) => { description.hidden = index !== active; });
-      flow.dataset.activeStage = String(active);
-    };
-    buttons.forEach((button, index) => button.addEventListener('click', () => selectStage(index)));
-    selectStage(0);
-    flow.dataset.ready = '';
-  }
-
   const cam = document.querySelector<HTMLElement>('[data-cam]');
   if (!cam) return;
 

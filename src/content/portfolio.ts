@@ -1,35 +1,34 @@
 export const profile = {
   name: 'Ben Watson',
-  description: 'Personal engineering portfolio of Ben Watson, featuring software projects, industry experience and interactive design studies.',
-  introduction: 'I’m Ben Watson. My work and interests span software, manufacturing and automation.',
-  philosophy: 'I like to make the behavior of a system visible. A sketch, a prototype, or a trace can expose assumptions early and make it easier to decide what to change.',
+  description: 'Ben Watson is a Systems Design Engineering student at the University of Waterloo. Explore software projects Cognate and JUOM, plus experience at Toyota and Eclipse Automation.',
+  introduction: 'I’m a Systems Design Engineering student at the University of Waterloo. I’m drawn to object-oriented programming, abstraction, and the choices that make a framework easy for another developer to extend.',
+  philosophy: 'When I design a system, I look for the boundaries that let one part change without forcing a rewrite somewhere else.',
   email: 'bbwats29@gmail.com',
   github: 'https://github.com/BenWatson101',
   linkedin: 'https://www.linkedin.com/in/benjaminwatson101/'
 };
 
-export const projects = [
+export const experience: readonly {
+  organization: string;
+  field: string;
+  description: readonly string[];
+}[] = [
   {
-    id: 'cognate', name: 'Cognate', category: 'Personal project',
-    description: 'For more about Cognate and its development, get in touch.',
-    link: 'mailto:' + profile.email + '?subject=Cognate', linkLabel: 'Ask me about Cognate'
+    organization: 'Toyota',
+    field: 'Automotive manufacturing',
+    description: [
+      'Contributed to the development of machine learning software supporting manufacturing quality control. My work involved data processing, model training and evaluation, inference workflows, and software integration.',
+      'This experience gave me practical insight into developing machine learning systems within industrial environments.'
+    ]
   },
   {
-    id: 'juom', name: 'JUOM', category: 'Web framework · In development',
-    description: 'A full-stack framework that connects Java on the server and JavaScript in the browser. JUOM supports server-rendered pages and objects that can be shared across both environments.',
-    link: 'https://github.com/BenWatson101/Juom', linkLabel: 'Explore the source'
+    organization: 'Eclipse Automation',
+    field: 'Industrial automation',
+    description: [
+      'Developed and maintained software supporting industrial automation using ASP.NET, REST APIs, and SQL Server.',
+      'My work involved backend development, refactoring object-oriented code, technical documentation, and collaboration within a multidisciplinary engineering team.'
+    ]
   }
-] as const;
-
-export const experience = [
-  { organization: 'Toyota', field: 'Automotive manufacturing' },
-  { organization: 'Eclipse Automation', field: 'Industrial automation' }
-];
-
-export const juomStages = [
-  { name: 'Request', detail: 'A browser request is routed to the server object associated with the page.' },
-  { name: 'Render', detail: 'The server can render the page before sending it to the browser.' },
-  { name: 'Share', detail: 'Universal objects let the frontend and backend share functionality.' }
 ];
 
 export const concept = {

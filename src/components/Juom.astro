@@ -1,0 +1,55 @@
+---
+import DiagramInspector from './DiagramInspector.astro';
+import { juom } from '../content/projects';
+---
+<article id="juom" class="juom" aria-labelledby="juom-title">
+  <div class="juom-copy">
+    <p class="eyebrow project-meta"><span>02</span> {juom.status}</p>
+    <h3 id="juom-title">{juom.name}<span>.</span></h3>
+    <p class="project-description">{juom.description}</p>
+    <a class="arrow-link" href={juom.repository}>View JUOM on GitHub <span aria-hidden="true">↗</span></a>
+    <h4>In the current source</h4>
+    <p class="project-description">{juom.implemented}</p>
+  </div>
+  <figure class="notebook-sheet juom-sheet" data-inspector="juom" data-phase="0">
+    <div class="notebook-sheet-head"><span>Fig. 03</span><span>Request &amp; response trace</span></div>
+    <svg viewBox="0 0 600 342" class="architecture-map juom-map" role="img" aria-labelledby="juom-map-title juom-map-desc">
+      <title id="juom-map-title">JUOM browser and server architecture</title>
+      <desc id="juom-map-desc">The browser requests a URL from Java, which routes to a ServerObject. Responses can be HTML or a Universal Object serialized to JSON and reconstructed by registered JavaScript code.</desc>
+      <defs>
+        <pattern id="juom-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" class="map-grid-line"/></pattern>
+        <marker id="juom-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse"><path d="m1 1 6 3-6 3" class="map-arrow"/></marker>
+      </defs>
+      <rect x="15" y="18" width="570" height="304" fill="url(#juom-grid)"/>
+      <path d="M15 18h570v304H15z" class="map-registration"/>
+      <path d="M15 169h570" class="map-divider"/>
+      <text x="33" y="42" class="map-lane-label">Browser · JavaScript</text>
+      <text x="33" y="201" class="map-lane-label">Server · Java</text>
+      <path d="M109 112v108m77 31h45m70-31V112m191 108V112" class="map-guide"/>
+      <path d="M109 112v108m77 31h45" pathLength="1" class="map-signal" data-map-connection="0" marker-end="url(#juom-arrow)"/>
+      <path d="M301 220V112" pathLength="1" class="map-signal" data-map-connection="1" marker-end="url(#juom-arrow)"/>
+      <path d="M492 220V112" pathLength="1" class="map-signal" data-map-connection="2" marker-end="url(#juom-arrow)"/>
+      <text x="120" y="150" class="map-note">URL</text>
+      <text x="312" y="150" class="map-note">HTML</text>
+      <text x="503" y="150" class="map-note">JSON</text>
+      <g class="map-node" data-map-node="0" transform="translate(32 58)"><rect width="154" height="54"/><text x="11" y="33" class="map-name">Request</text></g>
+      <g class="map-node" data-map-node="1" transform="translate(230 58)"><rect width="142" height="54"/><text x="11" y="33" class="map-name">Document</text></g>
+      <g class="map-node" data-map-node="2" transform="translate(411 58)"><rect width="158" height="54"/><text x="11" y="33" class="map-name">JS prototype</text></g>
+      <g class="map-node" data-map-node="0" transform="translate(32 220)"><rect width="154" height="60"/><text x="11" y="36" class="map-name">Router</text></g>
+      <g class="map-node" data-map-node="0 1" transform="translate(230 220)"><rect width="142" height="60"/><text x="11" y="27" class="map-name">Page</text><text x="11" y="46" class="map-role">ServerObject</text></g>
+      <g class="map-node" data-map-node="2" transform="translate(411 220)"><rect width="158" height="60"/><text x="11" y="36" class="map-name">UniversalObject</text></g>
+    </svg>
+    <DiagramInspector id="juom" label="Inspect JUOM request stages" stages={juom.stages} />
+    <figcaption>Architecture trace from the JUOM source</figcaption>
+  </figure>
+  <div class="juom-notes">
+    <div>
+      <h4>Why I started JUOM</h4>
+      <p class="project-description">{juom.origin}</p>
+    </div>
+    <div>
+      <h4>Design goals</h4>
+      <p class="project-description">{juom.goals}</p>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  stages: readonly { name: string; detail: string; readout: string; source?: string }[];
+}
+const { id, label, stages } = Astro.props;
+---
+<div class="inspector-controls" role="group" aria-label={label}>
+  {stages.map(({ name }, index) => (
+    <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={id + '-readout'} data-diagram-button={index}>
+      <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{name}
+    </button>
+  ))}
+</div>
+<div class="inspector-readout" id={id + '-readout'}>
+  {stages.map(({ name, detail, readout, source }, index) => (
+    <div data-diagram-copy={index}>
+      <p class="inspector-value"><span class="fallback-stage">{name} · </span>{readout}</p>
+      <p>{detail}</p>
+      {source && <a href={source}>Read the {name.toLowerCase()} source <span aria-hidden="true">↗</span></a>}
+    </div>
+  ))}
+</div>
+<span class="visually-hidden" role="status" data-diagram-live></span>

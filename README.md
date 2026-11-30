@@ -1,6 +1,12 @@
-# Ben Watson · Engineering portfolio
+# Ben Watson · Engineering notebook
 
-An Astro site with TypeScript diagrams, CSS, and GSAP ScrollTrigger. The homepage copy, project links, experience entries, and study descriptions live in `src/content/portfolio.ts`. The motion and diagram controls live in `src/scripts/`.
+An Astro site with TypeScript diagrams, CSS, and GSAP ScrollTrigger.
+
+- Edit profile, experience, and mechanical or control studies in `src/content/portfolio.ts`.
+- Edit the Cognate introduction and mode comparison, plus JUOM copy and sources, in `src/content/projects.ts`.
+- Edit the Cognate Stage 1 architecture layers and pinned evidence in `src/content/cognate-architecture.ts`.
+- Edit the save-request study labels in `src/content/states.ts`.
+- Diagram components live in `src/components/`, with the interaction and scroll controllers in `src/scripts/`.
 
 ## Develop
 

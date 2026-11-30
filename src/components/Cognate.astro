@@ -1,0 +1,83 @@
+---
+import DiagramInspector from './DiagramInspector.astro';
+import CognateArchitecture from './CognateArchitecture.astro';
+import { cognateSource } from '../content/cognate-architecture';
+import { cognate } from '../content/projects';
+
+const nodes = [
+  { x: 32, label: ['Developer'] },
+  { x: 228, label: ['Architectural', 'reasoning'] },
+  { x: 424, label: ['Implementation', 'agents'] }
+];
+---
+<article id="cognate" class="cognate" aria-labelledby="cognate-title">
+  <div class="cognate-intro">
+    <div>
+      <p class="eyebrow project-meta"><span>01</span> {cognate.status}</p>
+      <h3 id="cognate-title">{cognate.name}<span>.</span></h3>
+      <a class="arrow-link cognate-repository" href={cognateSource.repository}>View Cognate on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cognate-premise">
+      <p class="cognate-question">{cognate.question}</p>
+      <p class="project-description">{cognate.origin}</p>
+      <p class="project-description">{cognate.reflection}</p>
+    </div>
+  </div>
+
+  <div class="cognate-story" data-diagram-story>
+    <figure id="cognate-modes" class="notebook-sheet cognate-sheet" data-inspector="cognate" data-phase="0">
+      <div class="notebook-sheet-head"><span>Fig. 02a</span><span>Development modes</span></div>
+      <svg viewBox="0 0 600 308" class="architecture-map cognate-map" role="img" aria-labelledby="cognate-map-title cognate-map-desc">
+        <title id="cognate-map-title">Two development modes for Cognate</title>
+        <desc id="cognate-map-desc">Architecture Partner shares design decisions between the developer and AI, with AI coordinating implementation agents. Vibe Coder delegates more design and implementation decisions to AI.</desc>
+        <defs>
+          <pattern id="cognate-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" class="map-grid-line"/></pattern>
+          <marker id="cognate-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse"><path d="m1 1 6 3-6 3" class="map-arrow"/></marker>
+        </defs>
+        <rect x="13" y="10" width="574" height="284" fill="url(#cognate-grid)"/>
+        <path d="M13 28V10h18m538 0h18v18M13 276v18h18m538 0h18v-18" class="map-registration"/>
+        <path d="M36 271h26m-13-13v26m494-13h26m-13-13v26" class="map-registration"/>
+
+        {cognate.modes.map(({ connections, scope }, index) => (
+          <g data-cognate-mode={index}>
+            <path d="M180 153h43" pathLength={index === 0 ? 1 : undefined} class:list={['mode-link', { 'mode-link--delegated': index === 1 }]}
+              marker-start={index === 0 ? 'url(#cognate-arrow)' : undefined} marker-end="url(#cognate-arrow)"/>
+            <path d="M376 153h43" pathLength="1" class="mode-link" marker-end="url(#cognate-arrow)"/>
+            <text x="202" y="91" class="map-note" text-anchor="middle">{connections[0]}</text>
+            <text x="398" y="91" class="map-note" text-anchor="middle">{connections[1]}</text>
+            <path d={index === 0 ? 'M104 211v17h196v-17' : 'M300 211v17h196v-17'} class="mode-bracket"/>
+            <text x={index === 0 ? 202 : 398} y="251" class="map-note" text-anchor="middle">{scope}</text>
+          </g>
+        ))}
+
+        {nodes.map(({ x, label }, index) => (
+          <g class="map-node" data-cognate-node={index} transform={'translate(' + x + ' 106)'}>
+            <rect width="144" height="94"/>
+            <text x="11" y="28" class="map-name">{label.map((line, i) => (
+              <tspan x="11" dy={i ? 19 : 0}>{line}</tspan>
+            ))}</text>
+            {cognate.modes.map(({ roles }, mode) => (
+              <text x="11" y="74" class="map-role" data-cognate-mode={mode}>{roles[index]}</text>
+            ))}
+          </g>
+        ))}
+      </svg>
+      <DiagramInspector id="cognate" label="Choose a Cognate development mode" stages={cognate.modes} />
+      <figcaption>{cognate.model}</figcaption>
+    </figure>
+    <ol class="cognate-notes">
+      {cognate.modes.map(({ name, noteTitle, note }, index) => (
+        <li data-cognate-note={index} data-diagram-step={index}>
+          <p class="eyebrow note-label"><span>{String(index + 1).padStart(2, '0')}</span> {name}</p>
+          <h4>{noteTitle}</h4>
+          <p>{note}</p>
+        </li>
+      ))}
+      <li>
+        <h4>{cognate.choiceTitle}</h4>
+        <p>{cognate.choice}</p>
+      </li>
+    </ol>
+  </div>
+  <CognateArchitecture />
+</article>
