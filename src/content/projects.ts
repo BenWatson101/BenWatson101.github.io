@@ -3,11 +3,11 @@ const juomSource = juomRepository + '/blob/d5d60d85f9a8193bd24857c527be421ffb265
 
 export const cognate = {
   name: 'Cognate',
-  status: 'Stage 1 · Early implementation',
+  status: 'Early-stage implementation · Stage 1',
   question: 'How much of my engineering judgment did I want to hand over to AI?',
   origin: 'Cognate began as an experiment in orchestrating agents and getting language models to reason about the downstream effects of software architecture, design patterns, abstractions, and API choices.',
   reflection: 'I started by trying to automate my own engineering judgment. When I delegated too much, I felt disconnected from the code. I understood less about how it worked and felt less ownership of what I had built.',
-  implementation: 'Ownership and delegation as prescribed by the OpenCode role definitions.',
+  model: 'Simplified architectural model of ownership and delegation in the OpenCode role definitions.',
   modes: [
     {
       name: 'Architecture Partner',
@@ -37,8 +37,10 @@ export const cognate = {
 export const juom = {
   name: 'JUOM',
   status: 'Framework in development',
-  description: 'JUOM is a Java web framework with a JavaScript counterpart for its Universal Objects. A page lives in the same server-object hierarchy that handles its URL.',
-  architecture: 'The source separates the initial HTML response from object-shaped JSON that browser JavaScript can reconstruct.',
+  description: 'JUOM is a Java web framework that models server-side functionality as a hierarchy of objects.',
+  implemented: 'Java routers delegate requests to registered child server objects. The framework can return server-rendered HTML, and browser JavaScript can reconstruct shared objects from JSON.',
+  origin: 'I started JUOM after getting frustrated with the workarounds I kept adding to existing web frameworks. I wanted to build a framework around how I think about web applications.',
+  goals: 'I want the object model to give developers a consistent way to understand how requests are handled. My goal is to offer intuitive APIs and useful defaults, with room to extend request handlers and override routing or default behavior when an application calls for it.',
   repository: juomRepository,
   stages: [
     {

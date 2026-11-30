@@ -7,8 +7,9 @@ import { juom } from '../content/projects';
     <p class="eyebrow project-meta"><span>02</span> {juom.status}</p>
     <h3 id="juom-title">{juom.name}<span>.</span></h3>
     <p class="project-description">{juom.description}</p>
-    <p class="project-description">{juom.architecture}</p>
-    <a class="arrow-link" href={juom.repository}>Explore the source <span aria-hidden="true">↗</span></a>
+    <a class="arrow-link" href={juom.repository}>View JUOM on GitHub <span aria-hidden="true">↗</span></a>
+    <h4>In the current source</h4>
+    <p class="project-description">{juom.implemented}</p>
   </div>
   <figure class="notebook-sheet juom-sheet" data-inspector="juom" data-phase="0">
     <div class="notebook-sheet-head"><span>Fig. 03</span><span>Request &amp; response trace</span></div>
@@ -41,4 +42,14 @@ import { juom } from '../content/projects';
     <DiagramInspector id="juom" label="Inspect JUOM request stages" stages={juom.stages} />
     <figcaption>Architecture trace from the JUOM source</figcaption>
   </figure>
+  <div class="juom-notes">
+    <div>
+      <h4>Why I started JUOM</h4>
+      <p class="project-description">{juom.origin}</p>
+    </div>
+    <div>
+      <h4>Design goals</h4>
+      <p class="project-description">{juom.goals}</p>
+    </div>
+  </div>
 </article>

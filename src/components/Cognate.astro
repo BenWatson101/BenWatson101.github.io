@@ -15,12 +15,12 @@ const nodes = [
     <div>
       <p class="eyebrow project-meta"><span>01</span> {cognate.status}</p>
       <h3 id="cognate-title">{cognate.name}<span>.</span></h3>
+      <a class="arrow-link cognate-repository" href={cognateSource.repository}>View Cognate on GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <div class="cognate-premise">
       <p class="cognate-question">{cognate.question}</p>
       <p class="project-description">{cognate.origin}</p>
       <p class="project-description">{cognate.reflection}</p>
-      <a class="arrow-link cognate-repository" href={cognateSource.repository}>View Cognate on GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 
@@ -63,7 +63,7 @@ const nodes = [
         ))}
       </svg>
       <DiagramInspector id="cognate" label="Choose a Cognate development mode" stages={cognate.modes} />
-      <figcaption>{cognate.implementation}</figcaption>
+      <figcaption>{cognate.model}</figcaption>
     </figure>
     <ol class="cognate-notes">
       {cognate.modes.map(({ name, noteTitle, note }, index) => (

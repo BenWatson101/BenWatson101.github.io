@@ -10,10 +10,11 @@ import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/site.css';
 
+const title = 'Ben Watson — Engineering Notebook';
 const navigation = [
   { label: 'Work', id: 'work' },
   { label: 'Experience', id: 'experience' },
-  { label: 'Concepts', id: 'concepts' },
+  { label: 'Studies', id: 'concepts' },
   { label: 'Contact', id: 'contact' }
 ];
 ---
@@ -26,7 +27,11 @@ const navigation = [
     <meta name="theme-color" content="#141614"/>
     <link rel="icon" href="/mark.svg" type="image/svg+xml"/>
     <link rel="canonical" href={Astro.site?.href}/>
-    <title>Ben Watson — Engineering Notebook</title>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={profile.description}/>
+    <meta property="og:url" content={Astro.site?.href}/>
+    <title>{title}</title>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,7 +52,10 @@ const navigation = [
             <p class="eyebrow hero-kicker"><span class="indicator"></span> Systems Design Engineering · Waterloo</p>
             <h1 id="hero-title"><span>Ben</span><span>Watson<span class="hero-period">.</span></span></h1>
             <p class="hero-deck">I’m interested in how software holds together as it changes.</p>
-            <a class="arrow-link hero-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+            <div class="hero-links">
+              <a class="arrow-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+              <a class="arrow-link" href="#experience">View experience <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
           <figure class="hero-figure">
             <div class="figure-meta"><span>Fig. 01</span><span>Axial assembly study</span></div>
@@ -75,6 +83,10 @@ const navigation = [
       <section id="work" class="shell work section-frame" aria-labelledby="work-title">
         <p class="eyebrow section-label"><span>02</span> Personal projects</p>
         <h2 id="work-title" class="section-title">Selected work<span>.</span></h2>
+        <nav class="project-index" aria-label="Selected projects">
+          <a class="arrow-link" href="#cognate">Cognate <span aria-hidden="true">↓</span></a>
+          <a class="arrow-link" href="#juom">JUOM <span aria-hidden="true">↓</span></a>
+        </nav>
         <div class="work-list">
           <Cognate />
           <Juom />
@@ -89,7 +101,13 @@ const navigation = [
             <h2 id="experience-title" class="section-title">Experience<span>.</span></h2>
           </div>
           <ul class="experience-list">
-            {experience.map(({ organization, field, description }) => <li><h3>{organization}</h3><p>{field}</p>{description && <p class="experience-description">{description}</p>}</li>)}
+            {experience.map(({ organization, field, description }) => (
+              <li>
+                <h3>{organization}</h3>
+                <p>{field}</p>
+                {description.map(paragraph => <p class="experience-description">{paragraph}</p>)}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
