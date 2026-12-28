@@ -1,175 +1,593 @@
 ---
-import Assembly from '../components/Assembly.astro';
-import CamStudy from '../components/CamStudy.astro';
-import StateStudy from '../components/StateStudy.astro';
-import DampingStudy from '../components/DampingStudy.astro';
-import Cognate from '../components/Cognate.astro';
-import Juom from '../components/Juom.astro';
-import { concept, dampingStudy, experience, profile } from '../content/portfolio';
-import '@fontsource-variable/manrope/wght.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '../styles/site.css';
+import '../styles/portfolio.css';
 
-const title = 'Ben Watson — Engineering Notebook';
-const navigation = [
-  { label: 'Work', id: 'work' },
-  { label: 'Experience', id: 'experience' },
-  { label: 'Studies', id: 'concepts' },
-  { label: 'Contact', id: 'contact' }
-];
+const title = 'Ben Watson · Projects and experience';
+const description = 'Ben Watson studies Systems Design Engineering at Waterloo. Explore his Java framework, wearable instrument, games, shell texturing experiments and weather balloon launch.';
 ---
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="description" content={profile.description}/>
-    <meta name="theme-color" content="#141614"/>
-    <link rel="icon" href="/mark.svg" type="image/svg+xml"/>
-    <link rel="canonical" href={Astro.site?.href}/>
-    <meta property="og:type" content="website"/>
-    <meta property="og:title" content={title}/>
-    <meta property="og:description" content={profile.description}/>
-    <meta property="og:url" content={Astro.site?.href}/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbfbf9" />
+    <link rel="canonical" href={Astro.site?.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site?.href} />
+    <link rel="icon" href="/assets/dot/assets/106461f60e34ce231b323e2dd2d9f05b.svg" type="image/svg+xml" />
+    <link rel="preload" href="/portfolio/fonts/Lora_400Regular.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <link rel="preload" href="/portfolio/fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin="anonymous" />
+    <script src="../scripts/portfolio.js"></script>
   </head>
   <body id="top">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="masthead">
-      <div class="shell masthead-inner">
-        <a class="wordmark" href="#top" aria-label="BW/ — Ben Watson, back to top"><span aria-hidden="true">BW<span class="wordmark-slash">/</span></span></a>
-        <span class="masthead-title">Engineering notebook</span>
-        <nav aria-label="Primary">
-          {navigation.map(({ label, id }) => <a href={'#' + id}>{label}</a>)}
-        </nav>
-      </div>
-      <div class="scroll-progress" aria-hidden="true"></div>
+    <a href="#projects" class="skip">Skip to projects</a>
+    <header>
+      <nav class="frame bar" aria-label="Main">
+        <a class="mascot" href="#dot" title="Meet Dot" aria-label="Meet Dot"><img src="/assets/dot/assets/106461f60e34ce231b323e2dd2d9f05b.svg" width="37" height="48" alt="" /></a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="https://github.com/BenWatson101" class="git" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="currentColor">
+            <path d="M12 .5A11.7 11.7 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.5 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.6 11.6 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .5Z"/>
+          </svg><span>GitHub</span>
+        </a>
+        <a href="mailto:bbwats29@gmail.com" aria-label="Email Ben" class="mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">
+            <rect x="2" y="4.5" width="20" height="15" rx="2"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg><span>Email</span>
+        </a>
+      </nav>
     </header>
-    <main id="main" tabindex="-1">
-      <section class="hero shell" data-hero aria-labelledby="hero-title">
-        <div class="hero-main">
-          <div class="hero-copy">
-            <p class="eyebrow hero-kicker"><span class="indicator"></span> Systems Design Engineering · Waterloo</p>
-            <h1 id="hero-title"><span>Ben</span><span>Watson<span class="hero-period">.</span></span></h1>
-            <p class="hero-deck">I’m interested in how software holds together as it changes.</p>
-            <div class="hero-links">
-              <a class="arrow-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-              <a class="arrow-link" href="#experience">View experience <span aria-hidden="true">↓</span></a>
-            </div>
+    <main class="frame" id="main" tabindex="-1">
+      <section class="intro" aria-labelledby="name">
+        <div class="bio">
+          <h1 id="name">Ben Watson</h1>
+          <p>I’m a Systems Design Engineering student at the University of Waterloo.</p>
+          <p>I gave a 30-minute game of <a href="#rock-paper-scissors">rock, paper, scissors</a> a class hierarchy. Then I built a <a href="#juom">Java web framework</a> around one.</p>
+        </div>
+        <a href="#balloon" class="prints" aria-label="Weather balloon project. See our launch photos and film.">
+          <span class="print first"><img fetchpriority="high" alt="Hands holding the line above our yellow payload" src="/assets/balloons/IMG_3635.png" width="461" height="710" /></span>
+          <span class="print second"><img fetchpriority="high" alt="Our balloon over the field, carrying the payload under a red parachute" src="/assets/balloons/IMG_3634.png" width="461" height="808" /><span class="ink">our weather balloon</span></span>
+        </a>
+      </section>
+
+      <section id="projects" aria-labelledby="project-title">
+        <div class="sectionhead" id="work">
+          <h2 id="project-title">Projects</h2>
+          <div class="filters" role="group" aria-label="Filter projects" hidden>
+            <button data-filter="all" aria-pressed="true">All</button>
+            <button data-filter="tools" aria-pressed="false">Tools</button>
+            <button data-filter="games" aria-pressed="false">Games</button>
+            <button data-filter="experiments" aria-pressed="false">Experiments</button>
           </div>
-          <figure class="hero-figure">
-            <div class="figure-meta"><span>Fig. 01</span><span>Axial assembly study</span></div>
-            <Assembly />
-            <div class="assembly-rail" aria-hidden="true">
-              <div class="assembly-rail-progress"></div>
-              <span data-hero-phase="0">Exploded</span>
-              <span data-hero-phase="1">Aligned</span>
-              <span data-hero-phase="2">Seated</span>
+          <span id="results" class="sr-only" aria-live="polite"></span>
+        </div>
+        <div id="entries">
+
+          <details class="entry" id="juom" data-kind="tools">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M7 20v-5h18v5M16 15v-4" fill="none"/>
+                  <rect x="11" y="3" width="10" height="8" rx="1.8" fill="#90aeff"/>
+                  <rect x="2" y="20" width="10" height="8.5" rx="1.8" fill="#ffca52"/>
+                  <rect x="20" y="20" width="10" height="8.5" rx="1.8" fill="#97d6b6"/>
+                </svg>
+                <strong>JUOM</strong>
+              </span>
+              <span class="short">What if each page in a web app handled its own requests?</span>
+              <span class="project-type">Java</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details dual">
+              <div class="copy">
+                <p>I kept adding workarounds to a Blazor page until one class was doing almost everything. So I started building my own web framework in Java.</p>
+                <p>In JUOM, a router knows its children. It looks up the next part of a URL and hands the request to the matching <code>ServerObject</code>. I used class names as keys. That saved me from naming routes twice, but now renaming a class can change its URL.</p>
+                <p>In a follow-up experiment, ProjectJ, I worked on generating JavaScript and rendering components on the server.</p>
+                <div class="links">
+                  <a href="https://github.com/BenWatson101/Juom">JUOM on GitHub</a>
+                  <a href="https://github.com/BenWatson101/Juom/blob/d5d60d85f9a8193bd24857c527be421ffb26582a/src/JUOM/Web/Router.java#L24-L40">Router.java</a>
+                  <a href="https://github.com/BenWatson101/Juom/blob/d5d60d85f9a8193bd24857c527be421ffb26582a/src/JUOM/Assets/UniversalObject.js#L44-L66">Shared JavaScript objects</a>
+                </div>
+              </div>
+
+              <section class="example interactive">
+                <h4>A route through this portfolio</h4>
+                <p class="subtle">An example of the object model</p>
+                <div class="path steps" role="group" aria-label="Inspect a segment of the sample route">
+                  <button aria-pressed="true" data-inspect="home">Home</button><span>/</span>
+                  <button aria-pressed="false" data-inspect="projects">Projects</button><span>/</span>
+                  <button aria-pressed="false" data-inspect="balloon">Balloon</button>
+                </div>
+                <div aria-live="polite">
+                  <p data-note="home">The root router has a child called <code>Projects</code>. It can pass the request along without knowing which projects exist.</p>
+                  <p data-note="projects" hidden>The <code>Projects</code> router looks up <code>Balloon</code> among its own children and hands it the request.</p>
+                  <p data-note="balloon" hidden>The <code>Balloon</code> page supplies its starting view. The response writer can turn that view into HTML for the browser.</p>
+                </div>
+              </section>
             </div>
-            <figcaption><span>Illustrative gear assembly</span><span>Isometric view</span></figcaption>
-          </figure>
+          </details>
+
+          <details class="entry" id="cognate" data-kind="tools">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M8 8v15m16-12c0 7-16 3-16 11" stroke-width="2.5"/>
+                  <circle cx="8" cy="6" r="4.2" fill="#bda4f9"/>
+                  <circle cx="8" cy="26" r="4.2" fill="#bda4f9"/>
+                  <circle cx="24" cy="8" r="4.2" fill="#ff9b74"/>
+                </svg>
+                <strong>Cognate</strong>
+              </span>
+              <span class="short">A Git tool that asks me to explain my AI-assisted commits.</span>
+              <span class="project-type">Python</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details dual">
+              <div class="copy">
+                <p>I was getting more code written, but I was starting to lose track of why it worked the way it did. I wanted to keep using coding agents and still be able to defend the design.</p>
+                <p>Cognate sets up roles in OpenCode and connects Git to Hermes. After a commit, Hermes can ask about the decisions I made and save my answers alongside the project. I also keep track of which design decisions I delegated.</p>
+                <div class="links">
+                  <a href="https://github.com/BenWatson101/cognate">Cognate on GitHub</a>
+                  <a href="https://github.com/BenWatson101/cognate/blob/21f2b5b2ff87e4a6440fffa9a8f0f6fc683c6e65/cognate_stage1/assets/skills/delegation-recovery/SKILL.md">Session recovery rules</a>
+                </div>
+              </div>
+
+              <section class="example interactive">
+                <h4>“Continue their work.”</h4>
+                <p>I meant “bring back the same agent.” The agent took it to mean “pick up where the files left off.” That difference led to <a href="https://github.com/BenWatson101/cognate/pull/5">pull request #5</a>.</p>
+                <div class="steps" role="group" aria-label="Compare instructions to an agent">
+                  <button aria-pressed="true" data-inspect="resume">Resume</button><button aria-pressed="false" data-inspect="replace">Replace</button>
+                </div>
+                <div aria-live="polite">
+                  <p data-note="resume">Look up the original session ID and continue with its history. Ask for clarification if the match is uncertain.</p>
+                  <p data-note="replace" hidden>Hand the unfinished work and current files to a new session. The new agent needs a fresh explanation of the task.</p>
+                </div>
+              </section>
+            </div>
+          </details>
+
+          <details class="entry" id="balloon" data-kind="experiments">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path fill="#fe8867" d="M16 2C7 2 4 14 14.8 20h2.4C28 14 25 2 16 2Z"/>
+                  <path d="M12 9c.2-1.5 1-2.5 2.1-3" stroke="#fff" stroke-width="1.9"/>
+                  <path d="m16 20-2 4m2-4 2 4"/>
+                  <rect x="12.5" y="24" width="7" height="5.7" rx="1" fill="#ffce58"/>
+                </svg>
+                <strong>Weather balloon</strong>
+              </span>
+              <span class="short">Two photos and five seconds of our launch.</span>
+              <span class="project-type">Flight</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details wide">
+              <div class="copy">
+                <p>A few friends and I built a weather balloon and launched it from a field. The yellow package under the balloon is our payload. In the first photo we’re still holding the line.</p>
+                <div class="links">
+                  <a href="/balloon.html">Original launch page</a>
+                </div>
+              </div>
+              <div class="launch-media">
+                <figure>
+                  <a data-image href="/assets/balloons/IMG_3635.png"><img width="461" height="710" src="/assets/balloons/IMG_3635.png" alt="Two of us holding the line with the payload just above the grass" /></a>
+                  <figcaption>Holding the line</figcaption>
+                </figure>
+                <figure>
+                  <a data-image href="/assets/balloons/IMG_3634.png"><img width="461" height="808" src="/assets/balloons/IMG_3634.png" alt="The weather balloon with its red parachute and bright yellow package" /></a>
+                  <figcaption>Ready to go</figcaption>
+                </figure>
+                <figure>
+                  <video playsinline muted controls preload="none" poster="/assets/balloons/IMG_3635.png" width="226" height="224" aria-label="Five seconds of silent launch footage"><source data-src="/portfolio/release.mp4" type="video/mp4" /></video>
+                  <figcaption>The launch · 5 seconds</figcaption>
+                </figure>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="auto-therivin" data-kind="experiments">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M9 24 3.4 15.8Q2 13.3 4 12.3q1.35-.7 2.5.7L9 16V5a2 2 0 0 1 4 0v8-3a2 2 0 0 1 4 0v3-1.4a2 2 0 0 1 4 0V14a2 2 0 0 1 4 0v4.2q0 3.1-3.7 5.8Z" fill="#c9b7ff"/>
+                  <path d="M9 16c2.8-1.6 6-.85 7.3 1.95" stroke-width="1.35"/>
+                  <rect x="8" y="23" width="15" height="6.4" rx="1.5" fill="#88c5fd"/>
+                  <path d="M12 26.2h3" stroke-width="1.4"/>
+                  <path d="M27.5 8V2l2.6 1.5" stroke-width="1.7"/>
+                  <ellipse cx="25.35" cy="8.05" rx="2.15" ry="1.65" fill="#ffb54b"/>
+                </svg>
+                <strong>Auto Therivin</strong>
+              </span>
+              <span class="short">A wearable instrument I play by bending one finger.</span>
+              <span class="project-type">Hardware</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details single">
+              <div class="copy">
+                <p>I built Auto Therivin as a glove paired with a device I wear on my wrist. The more I curl my finger, the higher the frequency of the tone. Straightening my finger brings the pitch back down.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="floor-plan-editor" data-kind="tools">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M3 4h26v24H3Z" fill="#dceaff"/>
+                  <path d="M3 4h12v10H3Z" fill="#95c8ff" stroke="none"/>
+                  <path d="M20 17h9v11h-9Z" fill="#9bdbbd" stroke="none"/>
+                  <path d="M3 4h26v24H3ZM15 4v10h-3m-6 0H3m26 3h-9v3m0 5v3"/>
+                  <path d="M7 14V9a5 5 0 0 1 5 5m8 11h5a5 5 0 0 0-5-5" stroke-width="1.15"/>
+                </svg>
+                <strong>Floor plan editor</strong>
+              </span>
+              <span class="short">A multi-storey layout tool shaped by user feedback.</span>
+              <span class="project-type">Design tool</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details single">
+              <div class="copy">
+                <p>I built an editor that lets you draw a building’s footprint, plan each floor and connect the layouts across storeys.</p>
+                <p>I developed it over the fall term. Each time people tried the editor, I used their feedback to decide what to change in the next version.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="jesus-the-game" data-kind="games">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M16 2 29 9 16 16 3 9Z" fill="#ffdb76"/>
+                  <path d="M3 9 16 16v14L3 23Z" fill="#ff9d59"/>
+                  <path d="M16 16 29 9v14L16 30Z" fill="#89b1ff"/>
+                  <path d="M16 4v12L5 22m11-6 11 6" stroke-width="1.15" stroke-dasharray="2.2 2.8" opacity=".55"/>
+                </svg>
+                <strong>Jesus the Game</strong>
+              </span>
+              <span class="short">A 3D game I built entirely in Scratch with Grade 9 math.</span>
+              <span class="project-type">Scratch</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details single">
+              <div class="copy">
+                <p>Scratch gives you a flat stage. I had to work out where to draw things on it so they’d look like they were in a 3D world.</p>
+                <p>Getting one frame to look right was half the problem. I optimized the renderer so the game could keep up with the player.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="tetris" data-kind="games">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path fill="#ffbe51" d="M3 4h9v9h9v8H3Z"/>
+                  <path fill="#9e97ee" d="M3 21h18v-8h8v16H3Z"/>
+                  <path d="M3 13h9v8m0 0v8m9-8v8m0-8h8"/>
+                  <path fill="#a7dbbf" d="M20 2h8v8h-8Z"/>
+                </svg>
+                <strong>Tetris in Python</strong>
+              </span>
+              <span class="short">My Grade 11 game, with and without the optimizations.</span>
+              <span class="project-type">Python</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details dual">
+              <div class="copy">
+                <p>I made this for computer science class. Once the game worked, I wanted to show how much the performance changes mattered. I recorded two runs. The videos here skip the menus and start during play.</p>
+                <p>Watch for the uneven timing between frames in the second clip. It was even more noticeable with your hands on the keyboard.</p>
+                <div class="links">
+                  <a href="/Tetris.html">Original recordings</a>
+                </div>
+              </div>
+              <div class="comparison">
+                <div class="movies">
+                  <figure>
+                    <figcaption>Optimizations on</figcaption>
+                    <video playsinline muted controls preload="none" width="266" height="438" aria-label="Python game with optimizations"><source data-src="/assets/Tetris/2.mp4#t=23" type="video/mp4" /></video>
+                  </figure>
+                  <figure>
+                    <figcaption>Optimizations off</figcaption>
+                    <video playsinline muted controls preload="none" width="284" height="428" aria-label="Python game without optimizations"><source data-src="/assets/Tetris/1.mp4#t=18" type="video/mp4" /></video>
+                  </figure>
+                </div>
+                <button class="pair" hidden>Compare gameplay</button>
+                <p class="subtle" role="status" id="clip-status">
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="tlab" data-kind="tools">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M6 8v21M16 3v24M26 6v17"/>
+                  <rect x="3" y="14" width="6" height="10" rx="1" fill="#83dbb3"/>
+                  <rect x="13" y="8" width="6" height="13" rx="1" fill="#ff947c"/>
+                  <rect x="23" y="10" width="6" height="8" rx="1" fill="#83dbb3"/>
+                </svg>
+                <strong>TLab</strong>
+              </span>
+              <span class="short">One interface for historical backtests and live paper trading.</span>
+              <span class="project-type">Python</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details single">
+              <div class="copy">
+                <p>If the same script can place a simulated order and rewrite its own balance, how much do I trust the result?</p>
+                <p>I put the clock, orders, cash and holdings in a separate service. A strategy can ask for the next observation or submit an order through the Python SDK. The service decides when a fill is possible and keeps the ledger across restarts.</p>
+                <p>All trades are simulated. The repository is private.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="qwert" data-kind="tools">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path fill="#96b4ff" d="m2 21 14-7 14 7-14 7Z"/>
+                  <path fill="#bed6ff" d="m2 16 14-7 14 7-14 7Z"/>
+                  <path fill="#fbd26b" d="m2 11 14-7 14 7-14 7Z"/>
+                </svg>
+                <strong>QWERT</strong>
+              </span>
+              <span class="short">“With enough abstraction, any language can look like Python.”</span>
+              <span class="project-type">C++</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details single">
+              <div class="copy">
+                <p>That was my pitch on the first version of this site, where I called the library QWERTY.</p>
+                <p>I was experimenting with how much behaviour I could give different kinds of arrays through one template. An array supplies its size and storage. The template can give it iteration and a printable representation. I also tried out experimental map implementations in a companion project called E.</p>
+                <div class="links">
+                  <a href="https://github.com/BenWatson101/QWERT">QWERT on GitHub</a>
+                  <a href="https://github.com/BenWatson101/QWERT/blob/main/Arrays/QWARRAYS.h">Array template</a>
+                  <a href="/projects.html">2024 project list</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="ml" data-kind="experiments">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M3 3v25h27"/>
+                  <path d="m7 23 21-18" stroke-dasharray="2.5 3" stroke-width="1.2"/>
+                  <g fill="#83d8b1"><circle cx="9" cy="12" r="2.8"/>
+                  <circle cx="17" cy="6" r="2.8"/></g>
+                  <g fill="#c6a6f9"><circle cx="20" cy="20" r="2.8"/>
+                  <circle cx="27" cy="15" r="2.8"/></g>
+                </svg>
+                <strong>XGBoost vs. OCSVM</strong>
+              </span>
+              <span class="short">How do two classifiers compare when one class is rare?</span>
+              <span class="project-type">Research</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details dual">
+              <div class="copy">
+                <p>For my statistics course at Waterloo, I compared XGBoost and a one-class support vector machine on 30 imbalanced binary datasets from OpenML. I trained XGBoost on both classes and the SVM on the majority class alone.</p>
+                <p>I used stratified five-fold cross-validation and compared balanced accuracy within each dataset. XGBoost led by 22.03 percentage points on average. That result is specific to these datasets and training choices.</p>
+              </div>
+              <figure class="plot">
+                <h4>Difference in balanced accuracy</h4>
+                <p class="subtle">XGBoost minus one-class SVM, in percentage points</p>
+                <div class="chart" aria-hidden="true">
+                  <div class="interval">
+                    <span>22.03</span>
+                  </div>
+                </div>
+                <div class="scale" aria-hidden="true">
+                  <span>0</span><span>10</span><span>20</span><span>30</span>
+                </div>
+                <figcaption>95% confidence interval for the mean difference<br /><b>16.97 to 27.10 percentage points</b>
+                </figcaption>
+              </figure>
+            </div>
+          </details>
+
+          <details class="entry" id="myjava" data-kind="tools">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path fill="#bed5ff" d="M6 2h13l7 7v21H6Z"/>
+                  <path fill="#fff" d="M19 2v7h7Z"/>
+                  <path d="M12 14c-3 0 1 5-3 5 4 0 0 5 3 5m8-10c3 0-1 5 3 5-4 0 0 5-3 5"/>
+                </svg>
+                <strong>MyJavaDocumenter</strong>
+              </span>
+              <span class="short">A desktop tool for documenting Java classes and methods.</span>
+              <span class="project-type">Java</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details wide">
+              <div class="copy">
+                <p>I called this MyJavaDocumentationManager on my old projects page. The window title was a little less ambitious.</p>
+                <p>You could open a project, pick a class and work down to a single method. The editor gave you space to describe the inputs, outputs and pseudocode. Here’s that sequence from my original demo.</p>
+                <div class="links">
+                  <a href="/myJava.html">All 11 screenshots</a>
+                </div>
+              </div>
+              <div class="java-media">
+                <figure>
+                  <a href="/assets/myJava/9.png" data-image><img src="/assets/myJava/9.png" alt="Project window listing a class, interface, record and another class" loading="lazy" width="447" height="283" /></a>
+                  <figcaption>Project</figcaption>
+                </figure>
+                <figure>
+                  <a href="/assets/myJava/10.png" data-image><img src="/assets/myJava/10.png" alt="Class window listing constructors, methods and an inner class" loading="lazy" width="436" height="330" /></a>
+                  <figcaption>Class</figcaption>
+                </figure>
+                <figure>
+                  <a href="/assets/myJava/11.png" data-image><img src="/assets/myJava/11.png" alt="Method editor with fields for a description, inputs, outputs and pseudocode" loading="lazy" width="439" height="767" /></a>
+                  <figcaption>Method</figcaption>
+                </figure>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="rock-paper-scissors" data-kind="games">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M14 11 23 3l3 9m-12 5L28 14l1 8-10 2" fill="#b6c5e7"/>
+                  <path d="m14 18 10-9M14 15l12 4" stroke-width="2"/>
+                  <circle cx="16" cy="16" r="2" fill="white"/>
+                  <circle cx="8.5" cy="10" r="5" fill="#ffa98a"/>
+                  <circle cx="8.5" cy="23" r="5" fill="#ffa98a"/>
+                  <circle cx="8.5" cy="10" r="1.8" fill="white" stroke-width="1"/>
+                  <circle cx="8.5" cy="23" r="1.8" fill="white" stroke-width="1"/>
+                </svg>
+                <strong>Rock, paper, scissors</strong>
+              </span>
+              <span class="short">Two subclasses, ten rounds and one very important method.</span>
+              <span class="project-type">C++</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details dual">
+              <div class="copy">
+                <p>The challenge was to make rock, paper, scissors in half an hour. Naturally, I started with an abstract <code>player</code> class.</p>
+                <p>The <code>user</code> class reads from the keyboard. The <code>ai</code> class picks a random number. Both override <code>choose()</code>, so the game can treat them exactly the same way. There’s a good argument that this is overkill for rock, paper, scissors.</p>
+                <div class="links">
+                  <a href="https://github.com/BenWatson101/Rock-Paper-Scissors-in-30-minutes/blob/master/rock_paper_scissors.cpp#L16-L26">Player interface</a>
+                  <a href="https://github.com/BenWatson101/Rock-Paper-Scissors-in-30-minutes/blob/master/rock_paper_scissors.cpp#L100-L162">Both implementations</a>
+                  <a href="#juom">How I used the idea in JUOM</a>
+                </div>
+              </div>
+              <div class="sample">
+                <h4>From the original C++ file</h4>
+                <pre><code><span>// In player</span>
+<b>virtual void</b> choose() = 0;
+
+<span>// In player::play</span>
+player1.choose();
+<span>…</span>
+player2.choose();</code></pre>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="alchemy" data-kind="experiments">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <path fill="#f3f9ff" d="M12.5 5v6L4 25a2.7 2.7 0 0 0 2.4 4h19.2a2.7 2.7 0 0 0 2.4-4l-8.5-14V5Z"/>
+                  <path fill="#88e0c8" d="M8.8 17h14.4l3 5H5.8Z"/>
+                  <path fill="#86adfa" d="M5.8 22h20.4l1.8 3a2.7 2.7 0 0 1-2.4 4H6.4A2.7 2.7 0 0 1 4 25Z"/>
+                  <rect x="10.5" y="2" width="11" height="4" rx="1.5" fill="#c4d7ff"/>
+                  <path d="M12 25.5h2m-4 0h-.2" stroke="#fff"/>
+                  <circle cx="15" cy="12" r="1.6" fill="#ffe18b" stroke-width="1.2"/>
+                </svg>
+                <strong>Alchemy</strong>
+              </span>
+              <span class="short">A rendering engine that uses flat layers to fake depth.</span>
+              <span class="project-type">Java</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details single">
+              <div class="copy">
+                <p>How little work can I get away with per frame and still make a scene look 3D?</p>
+                <p>I’m building Alchemy in Java around a technique called <strong>shell texturing</strong>. I stack flat textures at slightly different heights. Transparent patches in each one let you see the layers underneath.</p>
+                <p>The catch is that I need a mostly top-down view. Lower the camera far enough and you can see the gaps between layers.</p>
+                <div class="links">
+                  <a href="#jesus-the-game">My earlier 3D work in Scratch</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="dot" data-kind="games">
+            <summary>
+              <span class="project-name">
+                <img src="/assets/dot/assets/21482022f9930400302bc8ec70643717.svg" alt="" width="32" height="35" />
+                <strong>Dot</strong>
+              </span>
+              <span class="short">Play with my dog!</span>
+              <span class="project-type">Scratch</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details dual">
+              <div class="links">
+                <a href="/assets/dot/index.html">Play</a>
+                <a href="https://github.com/BenWatson101/BenWatson101.github.io/blob/main/assets/dot/assets/project.json">Scratch project data</a>
+              </div>
+              <div class="poses" aria-label="Dot’s four original costumes">
+                <img src="/assets/dot/assets/106461f60e34ce231b323e2dd2d9f05b.svg" width="100" height="126" loading="lazy" alt="Dot in pose 1" /><img src="/assets/dot/assets/21482022f9930400302bc8ec70643717.svg" width="100" height="126" loading="lazy" alt="Dot in pose 2" /><img src="/assets/dot/assets/9e5a6cc6970ce4932a09affba70a45b0.svg" width="100" height="126" loading="lazy" alt="Dot in pose 3" /><img src="/assets/dot/assets/fb047c94113ee4c6664305a338525e6a.svg" width="100" height="126" loading="lazy" alt="Dot in pose 4" />
+              </div>
+            </div>
+          </details>
+
+          <details class="entry" id="website" data-kind="experiments">
+            <summary>
+              <span class="project-name">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+                  <rect x="2" y="5" width="28" height="22" rx="2" fill="#fefefe"/>
+                  <path fill="#98b8ff" d="M2 11V7q0-2 2-2h24q2 0 2 2v4Z"/>
+                  <path d="M6 8h.1M9.5 8h.1M13 8h.1M7 16h9M7 20h7"/>
+                  <path d="m19 15 2.5 14 3-5.5 5.5-2Z" fill="#ffcc5a"/>
+                </svg>
+                <strong>This website</strong>
+              </span>
+              <span class="short">The 2024 archive, a set of interactive models and this version.</span>
+              <span class="project-type">Web</span>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <div class="details single">
+              <div class="copy">
+                <p>My first site had a six-item project grid, including a link back to the site itself. I’m keeping that tradition alive.</p>
+                <p>The next version was an engineering notebook. It includes interactive studies for a gear assembly, a save request, an eccentric cam and a damped system. For this version, I wanted the launch photos, old code and recordings back in the same place as the newer work.</p>
+                <div class="links">
+                  <a href="/projects.html">2024 archive</a>
+                  <a href="https://github.com/BenWatson101/BenWatson101.github.io/blob/cf7f1223889b89f26679fd6f34da8da6c6af4cd6/index.html">Original homepage source</a>
+                  <a href="/notebook/">Engineering notebook</a>
+                  <a href="/notebook/#concepts">Interactive studies</a>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
-      <section class="approach shell section-frame" aria-labelledby="approach-title">
-        <p class="eyebrow section-label"><span>01</span> Approach</p>
-        <div>
-          <h2 id="approach-title">Design for the next change.</h2>
-          <p>{profile.introduction}</p>
-          <p>{profile.philosophy}</p>
+      <section id="experience" aria-labelledby="jobs">
+        <div class="sectionhead">
+          <h2 id="jobs">Experience</h2>
         </div>
-      </section>
-
-      <section id="work" class="shell work section-frame" aria-labelledby="work-title">
-        <p class="eyebrow section-label"><span>02</span> Personal projects</p>
-        <h2 id="work-title" class="section-title">Selected work<span>.</span></h2>
-        <nav class="project-index" aria-label="Selected projects">
-          <a class="arrow-link" href="#cognate">Cognate <span aria-hidden="true">↓</span></a>
-          <a class="arrow-link" href="#juom">JUOM <span aria-hidden="true">↓</span></a>
-        </nav>
-        <div class="work-list">
-          <Cognate />
-          <Juom />
-        </div>
-        <a href="/projects.html" class="arrow-link archive-link">Browse the project archive <span aria-hidden="true">↗</span></a>
-      </section>
-
-      <section id="experience" class="experience" aria-labelledby="experience-title">
-        <div class="shell experience-inner">
+        <article class="job">
           <div>
-            <p class="eyebrow section-label"><span>03</span> Industry</p>
-            <h2 id="experience-title" class="section-title">Experience<span>.</span></h2>
+            <h3>Toyota Motor Manufacturing Canada</h3>
+            <span>Co-op Analyst</span>
           </div>
-          <ul class="experience-list">
-            {experience.map(({ organization, field, description }) => (
-              <li>
-                <h3>{organization}</h3>
-                <p>{field}</p>
-                {description.map(paragraph => <p class="experience-description">{paragraph}</p>)}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="concepts" class="concepts shell section-frame" aria-labelledby="concepts-title">
-        <p class="eyebrow section-label"><span>04</span> Illustrative demonstrations</p>
-        <h2 id="concepts-title" class="section-title">Design studies<span>.</span></h2>
-        <p class="studies-intro">Interactive models made for this notebook.</p>
-        <StateStudy />
-        <details class="study-appendix">
-          <summary>Mechanical and control models <span aria-hidden="true">+</span></summary>
-          <article class="concept" aria-labelledby="cam-title">
-            <div class="concept-copy">
-              <p class="eyebrow project-meta"><span>01</span> Interactive model</p>
-              <h3 id="cam-title">{concept.title}</h3>
-              <p>{concept.description}</p>
-            </div>
-            <CamStudy />
-          </article>
-          <article class="concept" aria-labelledby="damping-title">
-            <div class="concept-copy">
-              <p class="eyebrow project-meta"><span>02</span> Interactive model</p>
-              <h3 id="damping-title">{dampingStudy.title}</h3>
-              <p>{dampingStudy.description}</p>
-            </div>
-            <DampingStudy />
-          </article>
-        </details>
+          <p>I built software to help manufacturing teams spot defects. I worked on preparing data, comparing machine learning models and getting predictions to the people using them.</p>
+          <span class="term">Summer 2026</span>
+        </article>
+        <article class="job">
+          <div>
+            <h3>Eclipse Automation</h3>
+            <span>Data Analyst Co-op</span>
+          </div>
+          <p>I worked on an ASP.NET application for a manufacturing line. I integrated REST APIs and SQL Server, refactored the server code and drew sequence diagrams to explain how the pieces fit together.</p>
+          <span class="term">Winter &amp; Fall 2025</span>
+        </article>
       </section>
     </main>
-    <footer id="contact" class="footer" aria-labelledby="contact-title">
-      <div class="shell">
-        <p class="eyebrow section-label"><span>05</span> Contact</p>
-        <h2 id="contact-title" class="section-title">Get in touch<span>.</span></h2>
-        <a class="footer-email" href={'mailto:' + profile.email}>{profile.email} <span aria-hidden="true">↗</span></a>
-        <div class="footer-bottom">
-          <span>{profile.name}</span>
-          <div>
-            <a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
-            <a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
-          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-        </div>
-      </div>
-    </footer>
-    <script>
-      import { initDiagrams } from '../scripts/diagrams';
-      import { initDiagramStages } from '../scripts/diagram-stages';
-      import { initStateStudy } from '../scripts/state-study';
-      initDiagrams();
-      initStateStudy();
-      initDiagramStages();
 
-      const motionQuery = '(min-width: 1024px) and (min-height: 705px) and (prefers-reduced-motion: no-preference)';
-      const motionPreference = window.matchMedia(motionQuery);
-      function loadMotion() {
-        if (!motionPreference.matches) return;
-        motionPreference.removeEventListener('change', loadMotion);
-        import('../scripts/motion').then(({ initMotion }) => initMotion(motionQuery));
-      }
-      motionPreference.addEventListener('change', loadMotion);
-      loadMotion();
-    </script>
+    <footer class="frame" id="contact">
+      <h2>Get in touch</h2>
+      <div>
+        <a href="mailto:bbwats29@gmail.com">bbwats29@gmail.com</a><a href="https://github.com/BenWatson101">GitHub</a><a href="https://www.linkedin.com/in/benjaminwatson101/">LinkedIn</a>
+      </div>
+      <a href="#top" class="back">Back to top</a>
+    </footer>
+    <dialog id="viewer" aria-labelledby="image-label">
+      <div class="dtop">
+        <span id="image-label"></span><button class="close" type="button">Close</button>
+      </div>
+      <img alt="" />
+    </dialog>
   </body>
 </html>
