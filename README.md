@@ -1,6 +1,14 @@
-# Ben Watson · Engineering notebook
+# Ben Watson · Portfolio
 
-An Astro site with TypeScript diagrams, CSS, and GSAP ScrollTrigger.
+The homepage is an Astro page with a filterable project list and expandable project entries.
+
+- Edit the introduction, projects and experience in `src/pages/index.astro`. Each project uses a stable ID for its direct link and a `data-kind` for filtering.
+- Add new photos and clips to `public/portfolio/` and reference them as `/portfolio/filename`. The original projects still use the files in `assets/`.
+- Homepage styles and interactions live in `src/styles/portfolio.css` and `src/scripts/portfolio.js`.
+
+## Engineering notebook
+
+The previous homepage lives at `/notebook/`. Its Astro source is `src/pages/notebook.astro`.
 
 - Edit profile, experience, and mechanical or control studies in `src/content/portfolio.ts`.
 - Edit the Cognate introduction and mode comparison, plus JUOM copy and sources, in `src/content/projects.ts`.
